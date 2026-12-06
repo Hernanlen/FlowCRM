@@ -85,6 +85,7 @@ RUN apk add --no-cache nginx \
     && mkdir -p /run/nginx /etc/nginx/templates
 
 COPY docker/php/php.ini /usr/local/etc/php/conf.d/99-flowcrm.ini
+COPY docker/php/www.conf /usr/local/etc/php-fpm.d/zz-flowcrm.conf
 COPY docker/nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
@@ -93,7 +94,8 @@ COPY --chown=www-data:www-data . /var/www/html
 COPY --from=composer-builder --chown=www-data:www-data /app/vendor /var/www/html/vendor
 COPY --from=frontend-builder --chown=www-data:www-data /app/public/build /var/www/html/public/build
 
-RUN php artisan package:discover --ansi || true
+RUN rm -f /var/www/html/bootstrap/cache/*.php \
+    && php artisan package:discover --ansi
 
 ENV APP_ENV=production \
     APP_DEBUG=false \

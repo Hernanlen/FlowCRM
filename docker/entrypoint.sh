@@ -22,6 +22,25 @@ if [ -z "${APP_URL:-}" ]; then
     fi
 fi
 
+if [ -n "${APP_KEY:-}" ]; then
+    APP_KEY="$(php -r '
+        $k = getenv("APP_KEY") ?: "";
+        if (str_starts_with($k, "base64:")) {
+            $decoded = base64_decode(substr($k, 7), true);
+            if ($decoded !== false && strlen($decoded) === 32) {
+                echo $k;
+                exit(0);
+            }
+        }
+        if (strlen($k) === 32) {
+            echo $k;
+            exit(0);
+        }
+        echo "base64:" . base64_encode(hash("sha256", $k, true));
+    ')"
+    export APP_KEY
+fi
+
 mkdir -p \
     /var/www/html/storage/app/private \
     /var/www/html/storage/app/public \
@@ -63,6 +82,8 @@ if [ "${SEED_DEMO:-false}" = "true" ]; then
         php artisan db:seed --force
     fi
 fi
+
+chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
 if [ "$ROLE" = "worker" ]; then
     exec php artisan queue:work "${QUEUE_CONNECTION:-redis}" \
