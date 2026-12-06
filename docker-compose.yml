@@ -1,0 +1,144 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: flowcrm_app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    ports:
+      - "${APP_PORT:-8000}:8080"
+    environment:
+      APP_NAME: FlowCRM
+      APP_DOMAIN: ${APP_DOMAIN:-app.flowcrm.io}
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_ROLE: web
+      RUN_MIGRATIONS: "true"
+      PORT: 8080
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-flowcrm}
+      DB_USERNAME: ${DB_USERNAME:-flowcrm}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+      CACHE_STORE: redis
+      SESSION_DRIVER: redis
+      QUEUE_CONNECTION: redis
+      REDIS_CLIENT: predis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - flowcrm
+
+  queue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: flowcrm_queue
+    restart: unless-stopped
+    working_dir: /var/www/html
+    entrypoint: ["sh", "-c", "until [ -f /var/www/html/vendor/autoload.php ]; do sleep 2; done && exec php artisan queue:work redis --sleep=3 --tries=3 --max-time=3600 --timeout=120 --verbose"]
+    environment:
+      APP_NAME: FlowCRM
+      APP_DOMAIN: ${APP_DOMAIN:-app.flowcrm.io}
+      APP_ENV: local
+      APP_DEBUG: "true"
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-flowcrm}
+      DB_USERNAME: ${DB_USERNAME:-flowcrm}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      REDIS_CLIENT: predis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - flowcrm
+
+  vite:
+    image: node:22-alpine
+    container_name: flowcrm_vite
+    working_dir: /var/www/html
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/var/www/html
+      - vite_node_modules:/var/www/html/node_modules
+    networks:
+      - flowcrm
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: flowcrm_postgres
+    restart: unless-stopped
+    ports:
+      - "${PG_PORT:-5433}:5432"
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-flowcrm}
+      POSTGRES_USER: ${DB_USERNAME:-flowcrm}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-flowcrm} -d ${DB_DATABASE:-flowcrm}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - flowcrm
+
+  redis:
+    image: redis:7-alpine
+    container_name: flowcrm_redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - flowcrm
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: flowcrm_tunnel
+    profiles: ["tunnel"]
+    command: tunnel --no-autoupdate --url http://app:8080
+    depends_on:
+      - app
+    networks:
+      - flowcrm
+
+volumes:
+  postgres_data:
+  redis_data:
+  vite_node_modules:
+
+networks:
+  flowcrm:
+    driver: bridge
