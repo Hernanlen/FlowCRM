@@ -90,10 +90,19 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
                 </div>
             ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    {workflows.map((workflow) => (
+                    {workflows.map((workflow, idx) => {
+                        const delayClasses = [
+                            'clay-delay-1',
+                            'clay-delay-2',
+                            'clay-delay-3',
+                            'clay-delay-4',
+                            'clay-delay-5',
+                            'clay-delay-6',
+                        ];
+                        return (
                         <div
                             key={workflow.id}
-                            className="clay-card p-5 flex flex-col justify-between gap-4 hover:border-terracotta-300 transition-all"
+                            className={`clay-card clay-hover clay-reveal ${delayClasses[idx % 6]} p-5 flex flex-col justify-between gap-4`}
                         >
                             <div className="space-y-3">
                                 <div className="flex items-start justify-between gap-3">
@@ -183,7 +192,8 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
                                 </div>
                             </div>
                         </div>
-                    ))}
+                        );
+                    })}
                 </div>
             )}
 

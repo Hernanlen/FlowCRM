@@ -140,7 +140,7 @@ export default function ContactsIndex({
                     </div>
                 </div>
 
-                <div className="clay-card overflow-hidden">
+                <div className="clay-card clay-reveal clay-delay-1 overflow-hidden">
                     {contacts.data.length === 0 ? (
                         <div className="p-12 text-center space-y-3">
                             <p className="text-sm text-terrazzo-600">

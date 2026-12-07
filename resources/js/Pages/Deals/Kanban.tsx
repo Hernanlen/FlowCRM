@@ -66,7 +66,7 @@ export default function DealsKanban({
 
             <div className="space-y-6">
                 <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="clay-card p-4 flex items-center justify-between">
+                    <div className="clay-card clay-hover clay-reveal clay-delay-1 p-4 flex items-center justify-between">
                         <div>
                             <p className="text-xs uppercase tracking-wider text-terrazzo-600 font-semibold">
                                 Total Deals
@@ -80,7 +80,7 @@ export default function DealsKanban({
                         </div>
                     </div>
 
-                    <div className="clay-card p-4 flex items-center justify-between">
+                    <div className="clay-card clay-hover clay-reveal clay-delay-2 p-4 flex items-center justify-between">
                         <div>
                             <p className="text-xs uppercase tracking-wider text-terrazzo-600 font-semibold">
                                 Total Pipeline
@@ -94,7 +94,7 @@ export default function DealsKanban({
                         </div>
                     </div>
 
-                    <div className="clay-card p-4 flex items-center justify-between">
+                    <div className="clay-card clay-hover clay-reveal clay-delay-3 p-4 flex items-center justify-between">
                         <div>
                             <p className="text-xs uppercase tracking-wider text-terrazzo-600 font-semibold">
                                 Won Revenue

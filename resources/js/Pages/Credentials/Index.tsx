@@ -87,7 +87,7 @@ export default function CredentialsIndex({
         >
             <Head title="Credentials — FlowCRM" />
 
-            <div className="clay-card overflow-hidden">
+            <div className="clay-card clay-reveal clay-delay-1 overflow-hidden">
                 {credentials.length === 0 ? (
                     <div className="p-12 text-center space-y-3">
                         <KeyRound className="h-8 w-8 text-terracotta-500 mx-auto" />

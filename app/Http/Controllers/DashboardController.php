@@ -32,11 +32,33 @@ class DashboardController extends Controller
             $stageValues[$stage->value] = (float) (clone $stageQuery)->sum('value');
         }
 
+        $contactsCount = Contact::query()->where('workspace_id', $workspace->id)->count();
+        $dealsCount = Deal::query()->where('workspace_id', $workspace->id)->count();
+        $pipelineValue = (float) Deal::query()->where('workspace_id', $workspace->id)->sum('value');
+        $wonCount = $dealsByStage[DealStage::Won->value] ?? 0;
+        $lostCount = $dealsByStage[DealStage::Lost->value] ?? 0;
+        $closedCount = $wonCount + $lostCount;
+        $winRate = $closedCount > 0 ? round(($wonCount / $closedCount) * 100, 1) : 0.0;
+        $avgDealValue = $dealsCount > 0 ? round($pipelineValue / $dealsCount, 2) : 0.0;
+
+        $activeWorkflowsCount = Workflow::query()
+            ->where('workspace_id', $workspace->id)
+            ->where('is_active', true)
+            ->count();
+        $workflowsCount = Workflow::query()->where('workspace_id', $workspace->id)->count();
+        $executionsCount = WorkflowExecution::query()->where('workspace_id', $workspace->id)->count();
+        $credentialsCount = Credential::query()->where('workspace_id', $workspace->id)->count();
+
         $recentContacts = Contact::query()
             ->where('workspace_id', $workspace->id)
             ->latest('id')
             ->limit(5)
             ->get(['id', 'first_name', 'last_name', 'email', 'company', 'source', 'created_at']);
+
+        $contactsForModal = Contact::query()
+            ->where('workspace_id', $workspace->id)
+            ->orderBy('first_name')
+            ->get(['id', 'first_name', 'last_name', 'email', 'company']);
 
         $topDeals = Deal::query()
             ->where('workspace_id', $workspace->id)
@@ -46,21 +68,43 @@ class DashboardController extends Controller
             ->limit(5)
             ->get(['id', 'contact_id', 'title', 'value', 'currency', 'stage', 'expected_close_date']);
 
+        $upcomingDeals = Deal::query()
+            ->where('workspace_id', $workspace->id)
+            ->whereNotIn('stage', [DealStage::Won->value, DealStage::Lost->value])
+            ->with('contact:id,first_name,last_name,company')
+            ->orderByRaw('expected_close_date IS NULL, expected_close_date ASC')
+            ->orderByDesc('value')
+            ->limit(4)
+            ->get(['id', 'contact_id', 'title', 'value', 'currency', 'stage', 'expected_close_date']);
+
+        $workflows = Workflow::query()
+            ->where('workspace_id', $workspace->id)
+            ->withCount('executions')
+            ->latest('id')
+            ->limit(4)
+            ->get(['id', 'name', 'webhook_token', 'is_active', 'last_executed_at']);
+
         return Inertia::render('Dashboard', [
             'stats' => [
-                'contactsCount' => Contact::query()->where('workspace_id', $workspace->id)->count(),
-                'dealsCount' => Deal::query()->where('workspace_id', $workspace->id)->count(),
-                'pipelineValue' => (float) Deal::query()->where('workspace_id', $workspace->id)->sum('value'),
+                'contactsCount' => $contactsCount,
+                'dealsCount' => $dealsCount,
+                'pipelineValue' => $pipelineValue,
                 'wonValue' => $stageValues[DealStage::Won->value] ?? 0.0,
-                'activeWorkflowsCount' => Workflow::query()->where('workspace_id', $workspace->id)->where('is_active', true)->count(),
-                'workflowsCount' => Workflow::query()->where('workspace_id', $workspace->id)->count(),
-                'executionsCount' => WorkflowExecution::query()->where('workspace_id', $workspace->id)->count(),
-                'credentialsCount' => Credential::query()->where('workspace_id', $workspace->id)->count(),
+                'lostValue' => $stageValues[DealStage::Lost->value] ?? 0.0,
+                'winRate' => $winRate,
+                'avgDealValue' => $avgDealValue,
+                'activeWorkflowsCount' => $activeWorkflowsCount,
+                'workflowsCount' => $workflowsCount,
+                'executionsCount' => $executionsCount,
+                'credentialsCount' => $credentialsCount,
             ],
             'dealsByStage' => $dealsByStage,
             'stageValues' => $stageValues,
             'recentContacts' => $recentContacts,
+            'contactsForModal' => $contactsForModal,
             'topDeals' => $topDeals,
+            'upcomingDeals' => $upcomingDeals,
+            'workflows' => $workflows,
             'sampleWorkflow' => Workflow::query()
                 ->where('workspace_id', $workspace->id)
                 ->latest('id')

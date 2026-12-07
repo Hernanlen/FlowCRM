@@ -2,8 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Enums\DealStage;
 use App\Models\Contact;
+use App\Models\Deal;
 use App\Models\User;
+use App\Models\Workflow;
 use App\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -86,5 +89,70 @@ class AuthAndWorkspaceTest extends TestCase
 
         $this->post("/workspaces/{$foreignWorkspace->id}/switch")
             ->assertForbidden();
+    }
+
+    public function test_dashboard_returns_enriched_client_metrics_and_action_lists(): void
+    {
+        $owner = User::factory()->create();
+        $workspace = Workspace::create([
+            'owner_id' => $owner->id,
+            'name' => 'Metrics WS',
+        ]);
+        $owner->update(['current_workspace_id' => $workspace->id]);
+
+        $contact = Contact::create([
+            'workspace_id' => $workspace->id,
+            'first_name' => 'Carla',
+            'last_name' => 'Vega',
+            'email' => 'carla@metrics.test',
+        ]);
+
+        Deal::create([
+            'workspace_id' => $workspace->id,
+            'contact_id' => $contact->id,
+            'title' => 'Won Deal',
+            'value' => 3000,
+            'stage' => DealStage::Won->value,
+        ]);
+
+        Deal::create([
+            'workspace_id' => $workspace->id,
+            'contact_id' => $contact->id,
+            'title' => 'Lost Deal',
+            'value' => 2000,
+            'stage' => DealStage::Lost->value,
+        ]);
+
+        Deal::create([
+            'workspace_id' => $workspace->id,
+            'contact_id' => $contact->id,
+            'title' => 'Upcoming Proposal',
+            'value' => 1000,
+            'stage' => DealStage::Proposal->value,
+            'expected_close_date' => now()->addDays(3)->toDateString(),
+        ]);
+
+        Workflow::create([
+            'workspace_id' => $workspace->id,
+            'created_by' => $owner->id,
+            'name' => 'Lead Automation',
+            'is_active' => true,
+            'definition' => ['nodes' => [], 'edges' => []],
+        ]);
+
+        $this->actingAs($owner)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Dashboard')
+                ->where('stats.contactsCount', 1)
+                ->where('stats.dealsCount', 3)
+                ->where('stats.winRate', 50)
+                ->where('stats.avgDealValue', 2000)
+                ->where('stats.lostValue', 2000)
+                ->has('upcomingDeals', 1)
+                ->has('workflows', 1)
+                ->has('contactsForModal', 1)
+            );
     }
 }
