@@ -188,7 +188,7 @@ export default function KanbanBoard({
                             }
                         }}
                         onDrop={(e) => handleDropOnColumn(e, stage)}
-                        className={`rounded-2xl border border-terrazzo-200 border-t-4 ${style.accent} bg-terrazzo-100/75 flex flex-col min-h-[460px] transition-all ${
+                        className={`clay-card-soft border-t-4 ${style.accent} flex flex-col min-h-[460px] transition-all ${
                             activeDropStage === stage ? style.dropRing : ''
                         }`}
                     >
@@ -239,7 +239,7 @@ export default function KanbanBoard({
                                         }}
                                         onDragOver={(e) => handleDragOverColumn(e, stage)}
                                         onDrop={(e) => handleDropOnCard(e, stage, index)}
-                                        className={`group rounded-xl border border-terrazzo-200 bg-white p-3.5 cursor-grab active:cursor-grabbing hover:border-terracotta-300 hover:shadow-md transition-all ${
+                                        className={`group clay-card p-3.5 cursor-grab active:cursor-grabbing hover:border-terracotta-300 transition-all ${
                                             draggedDealId === deal.id
                                                 ? 'opacity-40 scale-[0.98]'
                                                 : ''

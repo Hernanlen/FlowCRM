@@ -78,7 +78,7 @@ export default function CredentialsIndex({
                         resetForm();
                         setModalOpen(true);
                     }}
-                    className="inline-flex items-center gap-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm transition-all"
+                    className="clay-btn-primary inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold"
                 >
                     <Plus className="h-4 w-4" />
                     Add Credential
@@ -87,7 +87,7 @@ export default function CredentialsIndex({
         >
             <Head title="Credentials — FlowCRM" />
 
-            <div className="rounded-2xl border border-terrazzo-200 bg-white/95 overflow-hidden shadow-sm">
+            <div className="clay-card overflow-hidden">
                 {credentials.length === 0 ? (
                     <div className="p-12 text-center space-y-3">
                         <KeyRound className="h-8 w-8 text-terracotta-500 mx-auto" />

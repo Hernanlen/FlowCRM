@@ -64,7 +64,7 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
                         setDescription('');
                         setCreateOpen(true);
                     }}
-                    className="inline-flex items-center gap-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm transition-all"
+                    className="clay-btn-primary inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold"
                 >
                     <Plus className="h-4 w-4" />
                     New Workflow
@@ -93,7 +93,7 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
                     {workflows.map((workflow) => (
                         <div
                             key={workflow.id}
-                            className="rounded-2xl border border-terrazzo-200 bg-white/95 p-5 flex flex-col justify-between gap-4 hover:border-terracotta-300 transition-all shadow-sm"
+                            className="clay-card p-5 flex flex-col justify-between gap-4 hover:border-terracotta-300 transition-all"
                         >
                             <div className="space-y-3">
                                 <div className="flex items-start justify-between gap-3">

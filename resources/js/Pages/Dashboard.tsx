@@ -67,11 +67,11 @@ interface DashboardProps {
 }
 
 const STAGE_ACCENTS: Record<DealStageValue, string> = {
-    lead: 'border-t-cobalt-500 text-cobalt-700',
-    contacted: 'border-t-terracotta-400 text-terracotta-700',
-    proposal: 'border-t-ochre-500 text-ochre-700',
-    won: 'border-t-sage-500 text-sage-700',
-    lost: 'border-t-rose-500 text-rose-700',
+    lead: 'text-cobalt-700',
+    contacted: 'text-terracotta-700',
+    proposal: 'text-ochre-700',
+    won: 'text-sage-700',
+    lost: 'text-rose-700',
 };
 
 export default function Dashboard({
@@ -98,11 +98,11 @@ export default function Dashboard({
         style: {
             background: '#FFFFFF',
             color: '#1F1B16',
-            border: '1px solid #D4C7B4',
-            borderRadius: '0.85rem',
+            border: '1px solid #DFD4C3',
+            borderRadius: '1rem',
             padding: '10px 14px',
             fontSize: '12px',
-            boxShadow: '0 6px 16px -6px rgba(31, 27, 22, 0.14)',
+            boxShadow: '6px 8px 18px rgba(80, 70, 58, 0.12), inset 2px 2px 6px rgba(255,255,255,0.9)',
         },
     }));
 
@@ -145,14 +145,14 @@ export default function Dashboard({
                 <div className="flex items-center gap-2">
                     <Link
                         href="/deals"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-terrazzo-300 bg-white hover:bg-terrazzo-100 px-3 py-1.5 text-xs font-medium text-terrazzo-800 transition-colors"
+                        className="clay-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
                     >
                         <Kanban className="h-3.5 w-3.5 text-terracotta-500" />
                         Kanban
                     </Link>
                     <Link
                         href="/workflows"
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition-all"
+                        className="clay-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold"
                     >
                         <GitBranch className="h-3.5 w-3.5" />
                         Workflow Studio
@@ -163,40 +163,48 @@ export default function Dashboard({
             <Head title="Dashboard — FlowCRM" />
 
             <div className="space-y-6">
-                <section className="rounded-2xl border border-terrazzo-200 bg-white/90 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
-                    <div className="space-y-1.5">
+                <section className="clay-card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div className="space-y-2 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[11px] font-semibold uppercase tracking-widest text-terracotta-600">
+                            <span className="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">
                                 {auth.currentWorkspace?.name ?? 'FlowCRM Workspace'}
                             </span>
                             <span className="text-terrazzo-300">·</span>
-                            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-cobalt-700 bg-cobalt-50 border border-cobalt-200 px-2 py-0.5 rounded-full">
+                            <span className="clay-pill inline-flex items-center gap-1 text-[11px] font-mono text-cobalt-700 bg-cobalt-50 border border-cobalt-200 px-2.5 py-0.5">
                                 <Globe className="h-3 w-3 text-cobalt-600" />
                                 https://{appDomain}
                             </span>
                         </div>
-                        <h2 className="text-xl font-semibold text-terrazzo-900">
+                        <h2 className="text-xl font-bold text-terrazzo-900">
                             Revenue Pipeline & Automation Command Center
                         </h2>
-                        <p className="text-xs text-terrazzo-600 max-w-2xl">
+                        <p className="text-xs text-terrazzo-600 max-w-2xl leading-relaxed">
                             Administra tus contactos, mueve tratos en el embudo Kanban y automatiza flujos con webhooks sobre PostgreSQL JSONB y colas Redis.
                         </p>
+                        <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                            <Link
+                                href="/contacts"
+                                className="clay-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold"
+                            >
+                                Contacts
+                                <ArrowUpRight className="h-3.5 w-3.5 text-terracotta-500" />
+                            </Link>
+                            <Link
+                                href="/credentials"
+                                className="clay-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-sage-700"
+                            >
+                                <KeyRound className="h-3.5 w-3.5 text-sage-600" />
+                                Vault ({stats.credentialsCount})
+                            </Link>
+                        </div>
                     </div>
-                    <div className="flex items-center gap-2.5 shrink-0">
-                        <Link
-                            href="/contacts"
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-terrazzo-300 bg-terrazzo-50 hover:bg-terrazzo-100 px-3.5 py-2 text-xs font-medium text-terrazzo-800 transition-colors"
-                        >
-                            Contacts
-                            <ArrowUpRight className="h-3.5 w-3.5 text-terracotta-500" />
-                        </Link>
-                        <Link
-                            href="/credentials"
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-sage-200 bg-sage-50 hover:bg-sage-100 px-3.5 py-2 text-xs font-medium text-sage-700 transition-colors"
-                        >
-                            <KeyRound className="h-3.5 w-3.5 text-sage-600" />
-                            Vault ({stats.credentialsCount})
-                        </Link>
+
+                    <div className="w-full lg:w-64 shrink-0">
+                        <img
+                            src="/images/hero-flowcrm-clay.jpg"
+                            alt="FlowCRM Terrazzo Clay illustration"
+                            className="w-full h-36 object-cover rounded-2xl border border-terrazzo-200 shadow-sm"
+                        />
                     </div>
                 </section>
 
@@ -235,14 +243,14 @@ export default function Dashboard({
 
                 <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
                     <div className="xl:col-span-2 space-y-6">
-                        <section className="rounded-2xl border border-terrazzo-200 bg-white/90 p-6 shadow-sm">
+                        <section className="clay-card p-6">
                             <div className="flex items-center justify-between mb-4">
-                                <h2 className="text-sm font-semibold text-terrazzo-900">
+                                <h2 className="text-sm font-bold text-terrazzo-900">
                                     CRM Pipeline Distribution
                                 </h2>
                                 <Link
                                     href="/deals"
-                                    className="text-xs text-terracotta-600 hover:text-terracotta-700 font-medium inline-flex items-center gap-1"
+                                    className="text-xs text-terracotta-600 hover:text-terracotta-700 font-semibold inline-flex items-center gap-1"
                                 >
                                     Open Kanban Board
                                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -259,9 +267,9 @@ export default function Dashboard({
                                     return (
                                         <div
                                             key={stage.value}
-                                            className={`rounded-xl border border-terrazzo-200 border-t-4 ${STAGE_ACCENTS[stage.value]} bg-terrazzo-50/70 p-4 space-y-2`}
+                                            className="clay-card-soft p-4 space-y-2"
                                         >
-                                            <div className="flex items-center justify-between text-xs uppercase tracking-wider font-medium">
+                                            <div className={`flex items-center justify-between text-xs uppercase tracking-wider font-semibold ${STAGE_ACCENTS[stage.value]}`}>
                                                 <span>{stage.label}</span>
                                                 <span className="text-[11px] text-terrazzo-500">
                                                     {pct}%
@@ -273,7 +281,7 @@ export default function Dashboard({
                                             <div className="text-[11px] font-medium text-terrazzo-700">
                                                 ${value.toLocaleString()}
                                             </div>
-                                            <div className="h-1.5 rounded-full bg-terrazzo-200 overflow-hidden">
+                                            <div className="h-2 rounded-full bg-terrazzo-200/80 overflow-hidden">
                                                 <div
                                                     className="h-full rounded-full bg-terracotta-500"
                                                     style={{ width: `${pct}%` }}
@@ -285,10 +293,10 @@ export default function Dashboard({
                             </div>
                         </section>
 
-                        <section className="rounded-2xl border border-terrazzo-200 bg-white/90 p-6 shadow-sm">
+                        <section className="clay-card p-6">
                             <div className="flex items-center justify-between mb-4 gap-3">
                                 <div className="min-w-0">
-                                    <h2 className="text-sm font-semibold text-terrazzo-900 truncate">
+                                    <h2 className="text-sm font-bold text-terrazzo-900 truncate">
                                         {sampleWorkflow?.name ?? 'Workflow Graph Preview'}
                                     </h2>
                                     {sampleWorkflow && (
@@ -303,14 +311,14 @@ export default function Dashboard({
                                 {sampleWorkflow && (
                                     <Link
                                         href={`/workflows/${sampleWorkflow.id}/edit`}
-                                        className="shrink-0 rounded-xl border border-terrazzo-300 bg-terrazzo-50 hover:bg-terrazzo-100 px-3 py-1.5 text-xs font-medium text-terrazzo-800"
+                                        className="clay-btn-secondary shrink-0 px-3 py-1.5 text-xs font-semibold"
                                     >
                                         Edit Flow
                                     </Link>
                                 )}
                             </div>
 
-                            <div className="h-72 rounded-xl border border-terrazzo-200 bg-terrazzo-50 overflow-hidden">
+                            <div className="h-72 rounded-2xl border border-terrazzo-200 bg-terrazzo-50 overflow-hidden shadow-inner">
                                 <ReactFlow
                                     nodes={flowNodes}
                                     edges={flowEdges}
@@ -326,14 +334,14 @@ export default function Dashboard({
                         </section>
 
                         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="rounded-2xl border border-terrazzo-200 bg-white/90 p-6 shadow-sm">
+                            <div className="clay-card p-6">
                                 <div className="flex items-center justify-between mb-4">
-                                    <h2 className="text-sm font-semibold text-terrazzo-900">
+                                    <h2 className="text-sm font-bold text-terrazzo-900">
                                         Top Active Deals
                                     </h2>
                                     <Link
                                         href="/deals"
-                                        className="text-xs text-terracotta-600 hover:text-terracotta-700 font-medium"
+                                        className="text-xs text-terracotta-600 hover:text-terracotta-700 font-semibold"
                                     >
                                         View all
                                     </Link>
@@ -347,10 +355,10 @@ export default function Dashboard({
                                         {topDeals.map((deal) => (
                                             <li
                                                 key={deal.id}
-                                                className="rounded-xl border border-terrazzo-200 bg-terrazzo-50/70 p-3 flex items-center justify-between gap-3 text-xs"
+                                                className="clay-card-soft p-3 flex items-center justify-between gap-3 text-xs"
                                             >
                                                 <div className="min-w-0">
-                                                    <div className="font-medium text-terrazzo-900 truncate">
+                                                    <div className="font-semibold text-terrazzo-900 truncate">
                                                         {deal.title}
                                                     </div>
                                                     <div className="text-terrazzo-600 mt-0.5 truncate">
@@ -363,7 +371,7 @@ export default function Dashboard({
                                                         </span>
                                                     </div>
                                                 </div>
-                                                <span className="font-semibold text-terracotta-700 shrink-0">
+                                                <span className="font-bold text-terracotta-700 shrink-0">
                                                     {deal.currency}{' '}
                                                     {Number(deal.value).toLocaleString()}
                                                 </span>
@@ -373,14 +381,14 @@ export default function Dashboard({
                                 )}
                             </div>
 
-                            <div className="rounded-2xl border border-terrazzo-200 bg-white/90 p-6 shadow-sm">
+                            <div className="clay-card p-6">
                                 <div className="flex items-center justify-between mb-4">
-                                    <h2 className="text-sm font-semibold text-terrazzo-900">
+                                    <h2 className="text-sm font-bold text-terrazzo-900">
                                         Recent Contacts
                                     </h2>
                                     <Link
                                         href="/contacts"
-                                        className="text-xs text-terracotta-600 hover:text-terracotta-700 font-medium"
+                                        className="text-xs text-terracotta-600 hover:text-terracotta-700 font-semibold"
                                     >
                                         View all
                                     </Link>
@@ -394,17 +402,17 @@ export default function Dashboard({
                                         {recentContacts.map((contact) => (
                                             <li
                                                 key={contact.id}
-                                                className="rounded-xl border border-terrazzo-200 bg-terrazzo-50/70 p-3 flex items-center justify-between gap-3 text-xs"
+                                                className="clay-card-soft p-3 flex items-center justify-between gap-3 text-xs"
                                             >
                                                 <div className="min-w-0">
-                                                    <div className="font-medium text-terrazzo-900 truncate">
+                                                    <div className="font-semibold text-terrazzo-900 truncate">
                                                         {`${contact.first_name} ${contact.last_name ?? ''}`.trim()}
                                                     </div>
                                                     <div className="text-terrazzo-600 mt-0.5 truncate">
                                                         {contact.email ?? contact.company ?? 'No email'}
                                                     </div>
                                                 </div>
-                                                <span className="px-2 py-0.5 rounded-md bg-white text-terrazzo-700 border border-terrazzo-200 capitalize shrink-0">
+                                                <span className="clay-pill px-2.5 py-0.5 bg-white text-terrazzo-700 border border-terrazzo-200 capitalize shrink-0">
                                                     {contact.source}
                                                 </span>
                                             </li>
@@ -416,17 +424,17 @@ export default function Dashboard({
                     </div>
 
                     <div className="space-y-6">
-                        <section className="rounded-2xl border border-terrazzo-200 bg-terrazzo-100/80 p-6 space-y-4 shadow-sm">
+                        <section className="clay-card-soft p-6 space-y-4">
                             <div className="flex items-center gap-2">
                                 <BookOpen className="h-4 w-4 text-terracotta-600" />
-                                <h2 className="text-sm font-semibold text-terrazzo-900">
+                                <h2 className="text-sm font-bold text-terrazzo-900">
                                     Indicaciones de Uso
                                 </h2>
                             </div>
 
                             <ol className="space-y-3 text-xs text-terrazzo-700">
-                                <li className="rounded-xl border border-terrazzo-200 bg-white p-3">
-                                    <div className="font-semibold text-terracotta-700">
+                                <li className="clay-card p-3.5">
+                                    <div className="font-bold text-terracotta-700">
                                         1. Organiza tus Contactos
                                     </div>
                                     <p className="text-terrazzo-600 mt-1 leading-relaxed">
@@ -437,13 +445,13 @@ export default function Dashboard({
                                         con etiquetas y campos JSONB personalizados.
                                     </p>
                                 </li>
-                                <li className="rounded-xl border border-terrazzo-200 bg-white p-3">
-                                    <div className="font-semibold text-terracotta-700">
+                                <li className="clay-card p-3.5">
+                                    <div className="font-bold text-terracotta-700">
                                         2. Mueve Tratos en el Kanban
                                     </div>
                                     <p className="text-terrazzo-600 mt-1 leading-relaxed">
                                         Arrastra tarjetas entre{' '}
-                                        <span className="font-medium text-terrazzo-900">Lead → Contacted → Proposal → Won/Lost</span>{' '}
+                                        <span className="font-semibold text-terrazzo-900">Lead → Contacted → Proposal → Won/Lost</span>{' '}
                                         en{' '}
                                         <Link href="/deals" className="text-cobalt-600 underline font-medium">
                                             Deals Pipeline
@@ -451,8 +459,8 @@ export default function Dashboard({
                                         .
                                     </p>
                                 </li>
-                                <li className="rounded-xl border border-terrazzo-200 bg-white p-3">
-                                    <div className="font-semibold text-terracotta-700">
+                                <li className="clay-card p-3.5">
+                                    <div className="font-bold text-terracotta-700">
                                         3. Conecta Nodos y Variables
                                     </div>
                                     <p className="text-terrazzo-600 mt-1 leading-relaxed">
@@ -467,9 +475,9 @@ export default function Dashboard({
                                         .
                                     </p>
                                 </li>
-                                <li className="rounded-xl border border-terrazzo-200 bg-white p-3 space-y-2">
+                                <li className="clay-card p-3.5 space-y-2">
                                     <div className="flex items-center justify-between">
-                                        <span className="font-semibold text-terracotta-700">
+                                        <span className="font-bold text-terracotta-700">
                                             4. Dispara tu Webhook
                                         </span>
                                         <button
@@ -490,40 +498,40 @@ export default function Dashboard({
                                             )}
                                         </button>
                                     </div>
-                                    <pre className="rounded-lg bg-terrazzo-900 border border-terrazzo-800 p-2 text-[10px] font-mono text-terrazzo-100 overflow-x-auto">
+                                    <pre className="rounded-xl bg-terrazzo-900 border border-terrazzo-800 p-2.5 text-[10px] font-mono text-terrazzo-100 overflow-x-auto">
                                         {curlExample}
                                     </pre>
                                 </li>
                             </ol>
                         </section>
 
-                        <section className="rounded-2xl border border-terrazzo-200 bg-white/90 p-6 space-y-3 shadow-sm">
+                        <section className="clay-card p-6 space-y-3">
                             <div className="flex items-center gap-2">
                                 <Server className="h-4 w-4 text-cobalt-600" />
-                                <h2 className="text-sm font-semibold text-terrazzo-900">
+                                <h2 className="text-sm font-bold text-terrazzo-900">
                                     Dominio y Arquitectura Cloud
                                 </h2>
                             </div>
                             <div className="space-y-2 text-xs">
-                                <div className="flex items-center justify-between rounded-xl border border-terrazzo-200 bg-terrazzo-50 px-3 py-2">
+                                <div className="clay-card-soft flex items-center justify-between px-3.5 py-2.5">
                                     <span className="text-terrazzo-600">Dominio propio</span>
                                     <span className="font-mono text-terracotta-700 font-semibold">
                                         {appDomain}
                                     </span>
                                 </div>
-                                <div className="flex items-center justify-between rounded-xl border border-terrazzo-200 bg-terrazzo-50 px-3 py-2">
+                                <div className="clay-card-soft flex items-center justify-between px-3.5 py-2.5">
                                     <span className="text-terrazzo-600">Base de Datos</span>
-                                    <span className="text-sage-700 font-medium">PostgreSQL 16 (JSONB)</span>
+                                    <span className="text-sage-700 font-semibold">PostgreSQL 16 (JSONB)</span>
                                 </div>
-                                <div className="flex items-center justify-between rounded-xl border border-terrazzo-200 bg-terrazzo-50 px-3 py-2">
+                                <div className="clay-card-soft flex items-center justify-between px-3.5 py-2.5">
                                     <span className="text-terrazzo-600">Cola Asíncrona</span>
-                                    <span className="text-sage-700 font-medium">Redis Queue Worker</span>
+                                    <span className="text-sage-700 font-semibold">Redis Queue Worker</span>
                                 </div>
                             </div>
                         </section>
 
-                        <section className="rounded-2xl border border-terrazzo-200 bg-white/90 p-6 shadow-sm">
-                            <h2 className="text-sm font-semibold text-terrazzo-900 mb-4">
+                        <section className="clay-card p-6">
+                            <h2 className="text-sm font-bold text-terrazzo-900 mb-4">
                                 Recent Executions
                             </h2>
                             {recentExecutions.length === 0 ? (
@@ -535,10 +543,10 @@ export default function Dashboard({
                                     {recentExecutions.map((execution) => (
                                         <li
                                             key={execution.id}
-                                            className="rounded-xl border border-terrazzo-200 bg-terrazzo-50/70 p-3.5 flex items-center justify-between gap-3 text-xs"
+                                            className="clay-card-soft p-3.5 flex items-center justify-between gap-3 text-xs"
                                         >
                                             <div className="min-w-0">
-                                                <div className="font-medium text-terrazzo-900 truncate">
+                                                <div className="font-semibold text-terrazzo-900 truncate">
                                                     {execution.workflow?.name ?? `Workflow #${execution.workflow_id}`}
                                                 </div>
                                                 <div className="text-terrazzo-600 mt-0.5">
@@ -549,7 +557,7 @@ export default function Dashboard({
                                                 </div>
                                             </div>
                                             <span
-                                                className={`px-2.5 py-0.5 rounded-full border capitalize shrink-0 ${
+                                                className={`clay-pill px-2.5 py-0.5 border capitalize shrink-0 ${
                                                     execution.status === 'completed'
                                                         ? 'bg-sage-50 text-sage-700 border-sage-200'
                                                         : execution.status === 'failed'
@@ -589,16 +597,16 @@ function StatCard({
     valueClass = 'text-terrazzo-900',
 }: StatCardProps) {
     return (
-        <div className="rounded-2xl border border-terrazzo-200 bg-white/90 p-5 flex items-center justify-between shadow-sm">
+        <div className="clay-card p-5 flex items-center justify-between">
             <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-terrazzo-600">
+                <p className="text-xs font-semibold uppercase tracking-wider text-terrazzo-600">
                     {label}
                 </p>
                 <p className={`mt-1.5 text-2xl font-bold ${valueClass}`}>{value}</p>
                 <p className="mt-1 text-[11px] text-terrazzo-500">{subtitle}</p>
             </div>
             <div
-                className={`h-11 w-11 rounded-xl border ${accent} flex items-center justify-center shrink-0`}
+                className={`h-11 w-11 clay-icon border ${accent} flex items-center justify-center shrink-0`}
             >
                 {icon}
             </div>

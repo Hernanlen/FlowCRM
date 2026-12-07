@@ -38,13 +38,13 @@ export default function Register() {
         <div className="min-h-screen text-terrazzo-900 flex items-center justify-center p-4">
             <Head title="Create Account — FlowCRM" />
 
-            <div className="w-full max-w-md rounded-2xl border border-terrazzo-200 bg-white/95 backdrop-blur-xl p-8 shadow-xl space-y-6">
+            <div className="w-full max-w-md clay-card p-8 space-y-6">
                 <div className="flex items-center gap-3.5">
-                    <div className="h-11 w-11 rounded-xl bg-terracotta-500 text-white flex items-center justify-center shadow-sm">
+                    <div className="h-11 w-11 clay-icon bg-terracotta-500 text-white flex items-center justify-center">
                         <GitBranch className="h-5 w-5" />
                     </div>
                     <div>
-                        <h1 className="text-lg font-semibold text-terrazzo-900">
+                        <h1 className="text-lg font-bold text-terrazzo-900">
                             Create your FlowCRM account
                         </h1>
                         <p className="text-xs text-terrazzo-600">
@@ -134,7 +134,7 @@ export default function Register() {
                     <button
                         type="submit"
                         disabled={processing}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 disabled:opacity-50 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all"
+                        className="clay-btn-primary w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
                     >
                         <UserPlus className="h-4 w-4" />
                         {processing ? 'Creating workspace...' : 'Create Account'}

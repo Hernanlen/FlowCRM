@@ -46,8 +46,8 @@ export default function AppLayout({
 
     const navItemClass = (active: boolean) =>
         active
-            ? 'flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-terracotta-50 text-terracotta-700 font-semibold border border-terracotta-200 shadow-sm'
-            : 'flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-terrazzo-700 hover:text-terrazzo-900 hover:bg-terrazzo-100/80 border border-transparent transition-all';
+            ? 'clay-card-soft flex items-center gap-3 px-3.5 py-2.5 text-terracotta-700 font-semibold border-terracotta-200'
+            : 'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-terrazzo-700 hover:text-terrazzo-900 hover:bg-white/70 border border-transparent transition-all';
 
     const handleSwitchWorkspace = (workspaceId: number) => {
         if (workspaceId === auth.currentWorkspace?.id) {
