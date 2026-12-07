@@ -12,19 +12,19 @@ interface NodeInspectorProps {
 }
 
 const CONDITION_OPERATORS = [
-    { value: 'equals', label: 'Equals (==)' },
-    { value: 'not_equals', label: 'Not Equals (!=)' },
-    { value: 'greater_than', label: 'Greater Than (>)' },
-    { value: 'greater_than_or_equal', label: 'Greater or Equal (>=)' },
-    { value: 'less_than', label: 'Less Than (<)' },
-    { value: 'less_than_or_equal', label: 'Less or Equal (<=)' },
-    { value: 'contains', label: 'Contains' },
-    { value: 'not_contains', label: 'Not Contains' },
-    { value: 'starts_with', label: 'Starts With' },
-    { value: 'ends_with', label: 'Ends With' },
-    { value: 'is_empty', label: 'Is Empty' },
-    { value: 'is_not_empty', label: 'Is Not Empty' },
-    { value: 'in', label: 'In List (comma separated)' },
+    { value: 'equals', label: 'Igual a (==)' },
+    { value: 'not_equals', label: 'Distinto de (!=)' },
+    { value: 'greater_than', label: 'Mayor que (>)' },
+    { value: 'greater_than_or_equal', label: 'Mayor o igual (>=)' },
+    { value: 'less_than', label: 'Menor que (<)' },
+    { value: 'less_than_or_equal', label: 'Menor o igual (<=)' },
+    { value: 'contains', label: 'Contiene' },
+    { value: 'not_contains', label: 'No contiene' },
+    { value: 'starts_with', label: 'Comienza con' },
+    { value: 'ends_with', label: 'Termina con' },
+    { value: 'is_empty', label: 'Está vacío' },
+    { value: 'is_not_empty', label: 'No está vacío' },
+    { value: 'in', label: 'En lista (separado por comas)' },
 ];
 
 export default function NodeInspector({
@@ -55,22 +55,22 @@ export default function NodeInspector({
             <aside className="w-80 shrink-0 border-l border-terrazzo-200 bg-white/85 p-5 flex flex-col justify-between">
                 <div className="space-y-3">
                     <h3 className="text-xs font-semibold uppercase tracking-wider text-terrazzo-600">
-                        Node Inspector
+                        Inspector de Nodos
                     </h3>
                     <p className="text-xs text-terrazzo-600 leading-relaxed">
-                        Select any node on the canvas to configure its parameters,
-                        expressions (<code className="text-terracotta-700">{'{{trigger.*}}'}</code>{' '}
-                        or <code className="text-terracotta-700">{'{{steps.node_1.*}}'}</code>),
-                        and credentials.
+                        Selecciona cualquier nodo del lienzo para configurar sus parámetros,
+                        expresiones (<code className="text-terracotta-700">{'{{trigger.*}}'}</code>{' '}
+                        o <code className="text-terracotta-700">{'{{steps.node_1.*}}'}</code>)
+                        y credenciales.
                     </p>
                 </div>
 
                 <div className="rounded-xl border border-terrazzo-200 bg-terrazzo-50 p-3.5 text-[11px] text-terrazzo-600 space-y-1.5">
-                    <div className="font-semibold text-terracotta-700">Canvas Tips</div>
-                    <div>• Drag from right handle to left handle to connect nodes.</div>
+                    <div className="font-semibold text-terracotta-700">Consejos del Lienzo</div>
+                    <div>• Arrastra desde el conector derecho al izquierdo para unir nodos.</div>
                     <div>
-                        • Condition nodes expose <span className="text-sage-700 font-semibold">true</span>{' '}
-                        and <span className="text-rose-600 font-semibold">false</span> branch handles.
+                        • Los nodos Condición exponen salidas <span className="text-sage-700 font-semibold">true (sí)</span>{' '}
+                        y <span className="text-rose-600 font-semibold">false (no)</span>.
                     </div>
                 </div>
             </aside>
@@ -107,7 +107,7 @@ export default function NodeInspector({
             setJsonError(null);
             updateConfig({ [field]: parsed });
         } catch {
-            setJsonError(`Invalid JSON in ${field}`);
+            setJsonError(`JSON inválido en ${field}`);
         }
     };
 
@@ -126,7 +126,7 @@ export default function NodeInspector({
                     type="button"
                     onClick={() => onDeleteNode(selectedNode.id)}
                     className="p-1.5 rounded-lg text-terrazzo-500 hover:text-rose-600 hover:bg-rose-50"
-                    title="Delete node"
+                    title="Eliminar nodo"
                 >
                     <Trash2 className="h-4 w-4" />
                 </button>
@@ -135,7 +135,7 @@ export default function NodeInspector({
             <div className="p-4 space-y-4 text-xs">
                 <div>
                     <label className="block font-medium text-terrazzo-700 mb-1">
-                        Node Label
+                        Etiqueta del Nodo
                     </label>
                     <input
                         type="text"
@@ -153,7 +153,7 @@ export default function NodeInspector({
                 {nodeType === 'webhook_trigger' && (
                     <div className="space-y-3 pt-2 border-t border-terrazzo-200">
                         <div className="font-medium text-terrazzo-800">
-                            Public Webhook Endpoint
+                            Endpoint Público del Webhook (Disparador web)
                         </div>
                         <div className="rounded-xl border border-terrazzo-200 bg-terrazzo-50 p-2.5 font-mono text-[11px] text-terrazzo-800 break-all">
                             POST {webhookUrl}
@@ -166,17 +166,17 @@ export default function NodeInspector({
                             {copied ? (
                                 <>
                                     <Check className="h-3.5 w-3.5 text-sage-600" />
-                                    Copied URL
+                                    URL Copiada
                                 </>
                             ) : (
                                 <>
                                     <Copy className="h-3.5 w-3.5" />
-                                    Copy Webhook URL
+                                    Copiar URL del Webhook
                                 </>
                             )}
                         </button>
                         <p className="text-[11px] text-terrazzo-600">
-                            Payload fields are available in downstream nodes as{' '}
+                            Los campos recibidos quedan disponibles en los nodos siguientes como{' '}
                             <code className="text-terracotta-700">{'{{trigger.field}}'}</code>.
                         </p>
                     </div>
@@ -185,37 +185,37 @@ export default function NodeInspector({
                 {nodeType === 'create_contact' && (
                     <div className="space-y-3 pt-2 border-t border-terrazzo-200">
                         <InspectorInput
-                            label="Email"
+                            label="Correo electrónico"
                             value={String(config.email ?? '')}
                             placeholder="{{trigger.email}}"
                             onChange={(v) => updateConfig({ email: v })}
                         />
                         <InspectorInput
-                            label="First Name"
+                            label="Nombre"
                             value={String(config.first_name ?? '')}
                             placeholder="{{trigger.first_name}}"
                             onChange={(v) => updateConfig({ first_name: v })}
                         />
                         <InspectorInput
-                            label="Last Name"
+                            label="Apellido"
                             value={String(config.last_name ?? '')}
                             placeholder="{{trigger.last_name}}"
                             onChange={(v) => updateConfig({ last_name: v })}
                         />
                         <InspectorInput
-                            label="Company"
+                            label="Empresa"
                             value={String(config.company ?? '')}
                             placeholder="{{trigger.company}}"
                             onChange={(v) => updateConfig({ company: v })}
                         />
                         <InspectorInput
-                            label="Phone"
+                            label="Teléfono"
                             value={String(config.phone ?? '')}
                             placeholder="{{trigger.phone}}"
                             onChange={(v) => updateConfig({ phone: v })}
                         />
                         <InspectorInput
-                            label="Tags (comma separated)"
+                            label="Tags (Etiquetas separadas por coma)"
                             value={
                                 Array.isArray(config.tags)
                                     ? config.tags.join(', ')
@@ -232,7 +232,7 @@ export default function NodeInspector({
                             }
                         />
                         <p className="text-[11px] text-terrazzo-600">
-                            Output available at{' '}
+                            Salida disponible en{' '}
                             <code className="text-terracotta-700">{`{{steps.${selectedNode.id}.id}}`}</code>
                         </p>
                     </div>
@@ -241,20 +241,20 @@ export default function NodeInspector({
                 {nodeType === 'create_deal' && (
                     <div className="space-y-3 pt-2 border-t border-terrazzo-200">
                         <InspectorInput
-                            label="Deal Title *"
+                            label="Título del Deal (Oportunidad) *"
                             value={String(config.title ?? '')}
                             placeholder="{{trigger.company}} Enterprise Deal"
                             onChange={(v) => updateConfig({ title: v })}
                         />
                         <div className="grid grid-cols-2 gap-2">
                             <InspectorInput
-                                label="Value"
+                                label="Valor"
                                 value={String(config.value ?? '{{trigger.amount}}')}
                                 placeholder="{{trigger.amount}}"
                                 onChange={(v) => updateConfig({ value: v })}
                             />
                             <InspectorInput
-                                label="Currency"
+                                label="Moneda"
                                 value={String(config.currency ?? 'USD')}
                                 placeholder="USD"
                                 onChange={(v) => updateConfig({ currency: v })}
@@ -262,28 +262,28 @@ export default function NodeInspector({
                         </div>
                         <div>
                             <label className="block font-medium text-terrazzo-700 mb-1">
-                                Kanban Stage
+                                Etapa Kanban
                             </label>
                             <select
                                 value={String(config.stage ?? 'lead')}
                                 onChange={(e) => updateConfig({ stage: e.target.value })}
                                 className="w-full rounded-xl border border-terrazzo-300 bg-terrazzo-50 px-3 py-1.5 text-xs text-terrazzo-900 focus:border-terracotta-500 focus:outline-none"
                             >
-                                <option value="lead">Lead</option>
-                                <option value="contacted">Contacted</option>
-                                <option value="proposal">Proposal</option>
-                                <option value="won">Won</option>
-                                <option value="lost">Lost</option>
+                                <option value="lead">Lead (Prospecto)</option>
+                                <option value="contacted">Contactado</option>
+                                <option value="proposal">Propuesta</option>
+                                <option value="won">Ganado</option>
+                                <option value="lost">Perdido</option>
                             </select>
                         </div>
                         <InspectorInput
-                            label="Contact ID (Optional)"
+                            label="ID de Contacto (Opcional)"
                             value={String(config.contact_id ?? '')}
                             placeholder="{{steps.node_1.id}}"
                             onChange={(v) => updateConfig({ contact_id: v })}
                         />
                         <p className="text-[11px] text-terrazzo-600">
-                            Output available at{' '}
+                            Salida disponible en{' '}
                             <code className="text-ochre-700">{`{{steps.${selectedNode.id}.id}}`}</code>
                         </p>
                     </div>
@@ -292,7 +292,7 @@ export default function NodeInspector({
                 {nodeType === 'condition' && (
                     <div className="space-y-3 pt-2 border-t border-terrazzo-200">
                         <InspectorInput
-                            label="Left Operand"
+                            label="Operando Izquierdo"
                             value={String(config.left ?? '')}
                             placeholder="{{trigger.amount}}"
                             onChange={(v) => updateConfig({ left: v })}
@@ -300,7 +300,7 @@ export default function NodeInspector({
 
                         <div>
                             <label className="block font-medium text-terrazzo-700 mb-1">
-                                Operator
+                                Operador
                             </label>
                             <select
                                 value={String(config.operator ?? 'equals')}
@@ -318,7 +318,7 @@ export default function NodeInspector({
                         </div>
 
                         <InspectorInput
-                            label="Right Operand"
+                            label="Operando Derecho"
                             value={
                                 config.right === undefined || config.right === null
                                     ? ''
@@ -343,7 +343,7 @@ export default function NodeInspector({
                         <div className="grid grid-cols-3 gap-2">
                             <div>
                                 <label className="block font-medium text-terrazzo-700 mb-1">
-                                    Method
+                                    Método
                                 </label>
                                 <select
                                     value={String(config.method ?? 'POST')}
@@ -361,7 +361,7 @@ export default function NodeInspector({
                             </div>
                             <div className="col-span-2">
                                 <InspectorInput
-                                    label="Timeout (s)"
+                                    label="Timeout (Tiempo límite en s)"
                                     value={String(config.timeout ?? 15)}
                                     onChange={(v) =>
                                         updateConfig({ timeout: Number(v) || 15 })
@@ -379,7 +379,7 @@ export default function NodeInspector({
 
                         <div>
                             <label className="block font-medium text-terrazzo-700 mb-1">
-                                Credential (Optional)
+                                Credencial (Opcional)
                             </label>
                             <select
                                 value={
@@ -396,7 +396,7 @@ export default function NodeInspector({
                                 }
                                 className="w-full rounded-xl border border-terrazzo-300 bg-terrazzo-50 px-3 py-1.5 text-xs text-terrazzo-900 focus:border-terracotta-500 focus:outline-none"
                             >
-                                <option value="">— None —</option>
+                                <option value="">— Ninguna —</option>
                                 {credentials.map((cred) => (
                                     <option key={cred.id} value={cred.id}>
                                         {cred.name} ({cred.type})
@@ -407,7 +407,7 @@ export default function NodeInspector({
 
                         <div>
                             <label className="block font-medium text-terrazzo-700 mb-1">
-                                Headers (JSON)
+                                Headers (Encabezados JSON)
                             </label>
                             <textarea
                                 rows={3}
@@ -425,7 +425,7 @@ export default function NodeInspector({
 
                         <div>
                             <label className="block font-medium text-terrazzo-700 mb-1">
-                                Body (JSON)
+                                Body (Cuerpo JSON)
                             </label>
                             <textarea
                                 rows={5}

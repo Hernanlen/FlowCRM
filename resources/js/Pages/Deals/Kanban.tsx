@@ -39,7 +39,7 @@ export default function DealsKanban({
     };
 
     const handleDeleteDeal = (deal: Deal) => {
-        if (!window.confirm(`Delete deal "${deal.title}"?`)) {
+        if (!window.confirm(`¿Eliminar el trato "${deal.title}"?`)) {
             return;
         }
 
@@ -50,7 +50,7 @@ export default function DealsKanban({
 
     return (
         <AppLayout
-            title="Deals Pipeline"
+            title="Pipeline (Embudo de Ventas)"
             actions={
                 <button
                     type="button"
@@ -58,18 +58,18 @@ export default function DealsKanban({
                     className="clay-btn-primary inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold"
                 >
                     <Plus className="h-4 w-4" />
-                    New Deal
+                    Nuevo Deal (Oportunidad)
                 </button>
             }
         >
-            <Head title="Deals Pipeline — FlowCRM" />
+            <Head title="Pipeline (Embudo) — FlowCRM" />
 
             <div className="space-y-6">
                 <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="clay-card clay-hover clay-reveal clay-delay-1 p-4 flex items-center justify-between">
                         <div>
                             <p className="text-xs uppercase tracking-wider text-terrazzo-600 font-semibold">
-                                Total Deals
+                                Total de Deals (Tratos)
                             </p>
                             <p className="mt-1 text-2xl font-bold text-terrazzo-900">
                                 {summary.totalDeals}
@@ -83,7 +83,7 @@ export default function DealsKanban({
                     <div className="clay-card clay-hover clay-reveal clay-delay-2 p-4 flex items-center justify-between">
                         <div>
                             <p className="text-xs uppercase tracking-wider text-terrazzo-600 font-semibold">
-                                Total Pipeline
+                                Valor del Pipeline (Embudo)
                             </p>
                             <p className="mt-1 text-2xl font-bold text-ochre-700">
                                 ${summary.pipelineValue.toLocaleString()}
@@ -97,7 +97,7 @@ export default function DealsKanban({
                     <div className="clay-card clay-hover clay-reveal clay-delay-3 p-4 flex items-center justify-between">
                         <div>
                             <p className="text-xs uppercase tracking-wider text-terrazzo-600 font-semibold">
-                                Won Revenue
+                                Ingresos Ganados
                             </p>
                             <p className="mt-1 text-2xl font-bold text-sage-700">
                                 ${summary.wonValue.toLocaleString()}

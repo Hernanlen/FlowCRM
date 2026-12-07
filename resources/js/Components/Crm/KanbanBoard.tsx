@@ -215,7 +215,7 @@ export default function KanbanBoard({
                             <button
                                 type="button"
                                 onClick={() => onAddDeal(stage)}
-                                title={`Add deal to ${stageOption.label}`}
+                                title={`Agregar trato a ${stageOption.label}`}
                                 className="p-1.5 rounded-lg text-terrazzo-600 hover:text-terrazzo-900 hover:bg-white transition-colors"
                             >
                                 <Plus className="h-4 w-4" />
@@ -225,7 +225,7 @@ export default function KanbanBoard({
                         <div className="p-3 space-y-3 flex-1">
                             {columnDeals.length === 0 ? (
                                 <div className="h-28 rounded-xl border border-dashed border-terrazzo-300 flex items-center justify-center text-xs text-terrazzo-500">
-                                    Drop deal here
+                                    Arrastra un trato aquí
                                 </div>
                             ) : (
                                 columnDeals.map((deal, index) => (
@@ -257,7 +257,7 @@ export default function KanbanBoard({
                                                     type="button"
                                                     onClick={() => onEditDeal(deal)}
                                                     className="p-1 rounded text-terrazzo-500 hover:text-terrazzo-900 hover:bg-terrazzo-100"
-                                                    title="Edit deal"
+                                                    title="Editar oportunidad"
                                                 >
                                                     <Pencil className="h-3.5 w-3.5" />
                                                 </button>
@@ -265,7 +265,7 @@ export default function KanbanBoard({
                                                     type="button"
                                                     onClick={() => onDeleteDeal(deal)}
                                                     className="p-1 rounded text-terrazzo-500 hover:text-rose-600 hover:bg-rose-50"
-                                                    title="Delete deal"
+                                                    title="Eliminar oportunidad"
                                                 >
                                                     <Trash2 className="h-3.5 w-3.5" />
                                                 </button>
@@ -309,7 +309,7 @@ export default function KanbanBoard({
 
                                         <div className="mt-3 pt-2.5 border-t border-terrazzo-200/80">
                                             <select
-                                                aria-label={`Move ${deal.title} stage`}
+                                                aria-label={`Mover etapa de ${deal.title}`}
                                                 value={deal.stage}
                                                 onChange={(e) =>
                                                     moveDealOptimistically(
@@ -321,7 +321,7 @@ export default function KanbanBoard({
                                             >
                                                 {dealStages.map((option) => (
                                                     <option key={option.value} value={option.value}>
-                                                        Stage: {option.label}
+                                                        Etapa: {option.label}
                                                     </option>
                                                 ))}
                                             </select>

@@ -72,7 +72,7 @@ export default function ExecutionLogsPanel({
                 }
             );
         } catch {
-            setPayloadError('Invalid JSON payload.');
+            setPayloadError('JSON inválido en la carga útil.');
         }
     };
 
@@ -95,10 +95,10 @@ export default function ExecutionLogsPanel({
             <div className="h-16 px-6 border-b border-terrazzo-200 flex items-center justify-between bg-white">
                 <div>
                     <h2 className="text-sm font-semibold text-terrazzo-900">
-                        Test Runner & Execution Logs (JSONB)
+                        Pruebas y Logs de Ejecución (Registros JSONB)
                     </h2>
                     <p className="text-xs text-terrazzo-600">
-                        Dispatches ExecuteWorkflowJob via Redis and inspects step_logs
+                        Envía ExecuteWorkflowJob a través de Redis e inspecciona step_logs
                     </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -108,7 +108,7 @@ export default function ExecutionLogsPanel({
                             router.reload({ only: ['executions', 'workflow'] })
                         }
                         className="p-2 rounded-xl border border-terrazzo-300 text-terrazzo-700 hover:bg-terrazzo-100"
-                        title="Refresh logs"
+                        title="Actualizar registros"
                     >
                         <RefreshCw className="h-4 w-4" />
                     </button>
@@ -126,7 +126,7 @@ export default function ExecutionLogsPanel({
                 <div className="rounded-2xl border border-terrazzo-200 bg-white p-4 space-y-3 shadow-sm">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold uppercase tracking-wider text-terrazzo-700">
-                            Simulate Webhook Payload
+                            Simular Payload (Carga útil) de Webhook
                         </span>
                         <button
                             type="button"
@@ -135,7 +135,7 @@ export default function ExecutionLogsPanel({
                             className="inline-flex items-center gap-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 disabled:opacity-50 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm"
                         >
                             <Play className="h-3.5 w-3.5" />
-                            {runningTest ? 'Queueing...' : 'Run Test'}
+                            {runningTest ? 'Encolando...' : 'Ejecutar Prueba'}
                         </button>
                     </div>
 
@@ -153,11 +153,11 @@ export default function ExecutionLogsPanel({
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
                     <div className="md:col-span-2 space-y-2">
                         <h3 className="text-xs font-semibold uppercase tracking-wider text-terrazzo-600">
-                            Recent Runs ({executions.length})
+                            Ejecuciones Recientes ({executions.length})
                         </h3>
                         {executions.length === 0 ? (
                             <p className="text-xs text-terrazzo-500">
-                                No executions recorded yet.
+                                Aún no hay ejecuciones registradas.
                             </p>
                         ) : (
                             <div className="space-y-2">
@@ -176,7 +176,7 @@ export default function ExecutionLogsPanel({
                                     >
                                         <div className="flex items-center justify-between gap-2">
                                             <span className="text-xs font-medium text-terrazzo-900">
-                                                Run #{execution.id}
+                                                Ejecución #{execution.id}
                                             </span>
                                             <span
                                                 className={`text-[10px] px-2 py-0.5 rounded-full border capitalize ${statusBadge(
@@ -191,7 +191,7 @@ export default function ExecutionLogsPanel({
                                             <span>
                                                 {execution.duration_ms !== null
                                                     ? `${execution.duration_ms}ms`
-                                                    : 'queued'}
+                                                    : 'en cola'}
                                             </span>
                                         </div>
                                     </button>
@@ -202,11 +202,11 @@ export default function ExecutionLogsPanel({
 
                     <div className="md:col-span-3 space-y-3">
                         <h3 className="text-xs font-semibold uppercase tracking-wider text-terrazzo-600">
-                            Step Logs
+                            Step Logs (Registros por paso)
                         </h3>
                         {!selectedExecution ? (
                             <p className="text-xs text-terrazzo-500">
-                                Select an execution to inspect node outputs.
+                                Selecciona una ejecución para inspeccionar las salidas de cada nodo.
                             </p>
                         ) : (
                             <div className="space-y-3">
@@ -220,7 +220,7 @@ export default function ExecutionLogsPanel({
                                 {(selectedExecution.step_logs ?? []).length === 0 ? (
                                     <div className="rounded-xl border border-terrazzo-200 bg-white p-4 text-xs text-terrazzo-600 flex items-center gap-2">
                                         <Clock className="h-4 w-4 text-terrazzo-400" />
-                                        Waiting for queue worker or empty graph.
+                                        Esperando al worker de colas o grafo vacío.
                                     </div>
                                 ) : (
                                     (selectedExecution.step_logs ?? []).map(

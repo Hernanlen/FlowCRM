@@ -54,7 +54,7 @@ export default function ContactsIndex({
 
     const handleDelete = (contact: Contact) => {
         const fullName = `${contact.first_name} ${contact.last_name ?? ''}`.trim();
-        if (!window.confirm(`Delete contact "${fullName}"?`)) {
+        if (!window.confirm(`¿Eliminar el contacto "${fullName}"?`)) {
             return;
         }
 
@@ -65,7 +65,7 @@ export default function ContactsIndex({
 
     return (
         <AppLayout
-            title="Contacts"
+            title="Contactos"
             actions={
                 <button
                     type="button"
@@ -76,11 +76,11 @@ export default function ContactsIndex({
                     className="clay-btn-primary inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold"
                 >
                     <UserPlus className="h-4 w-4" />
-                    New Contact
+                    Nuevo Contacto
                 </button>
             }
         >
-            <Head title="Contacts — FlowCRM" />
+            <Head title="Contactos — FlowCRM" />
 
             <div className="space-y-6">
                 <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
@@ -94,7 +94,7 @@ export default function ContactsIndex({
                                 type="text"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                placeholder="Search name, email or company..."
+                                placeholder="Buscar por nombre, correo o empresa..."
                                 className="w-full rounded-xl border border-terrazzo-300 bg-white pl-9 pr-3 py-2 text-sm text-terrazzo-900 placeholder-terrazzo-400 focus:border-terracotta-500 focus:outline-none"
                             />
                         </div>
@@ -102,7 +102,7 @@ export default function ContactsIndex({
                             type="submit"
                             className="px-4 py-2 rounded-xl border border-terrazzo-300 bg-white hover:bg-terrazzo-100 text-sm text-terrazzo-800 transition-colors"
                         >
-                            Search
+                            Buscar
                         </button>
                     </form>
 
@@ -116,7 +116,7 @@ export default function ContactsIndex({
                             }}
                             className="rounded-xl border border-terrazzo-300 bg-white px-3 py-2 text-sm text-terrazzo-800 focus:border-terracotta-500 focus:outline-none"
                         >
-                            <option value="">All Sources</option>
+                            <option value="">Todos los orígenes</option>
                             {sources.map((src) => (
                                 <option key={src} value={src}>
                                     {src}
@@ -134,7 +134,7 @@ export default function ContactsIndex({
                                 }}
                                 className="text-xs text-terracotta-600 hover:text-terracotta-700 font-medium"
                             >
-                                Clear
+                                Limpiar
                             </button>
                         )}
                     </div>
@@ -144,7 +144,7 @@ export default function ContactsIndex({
                     {contacts.data.length === 0 ? (
                         <div className="p-12 text-center space-y-3">
                             <p className="text-sm text-terrazzo-600">
-                                No contacts matched your criteria.
+                                Ningún contacto coincide con tu búsqueda.
                             </p>
                             <button
                                 type="button"
@@ -155,7 +155,7 @@ export default function ContactsIndex({
                                 className="inline-flex items-center gap-1.5 text-sm text-terracotta-600 hover:text-terracotta-700 font-medium"
                             >
                                 <Plus className="h-4 w-4" />
-                                Create your first contact
+                                Crea tu primer contacto
                             </button>
                         </div>
                     ) : (
@@ -163,16 +163,16 @@ export default function ContactsIndex({
                             <table className="w-full text-left text-sm">
                                 <thead className="border-b border-terrazzo-200 bg-terrazzo-100/70 text-xs uppercase tracking-wider text-terrazzo-600">
                                     <tr>
-                                        <th className="px-6 py-3.5 font-medium">Contact</th>
-                                        <th className="px-6 py-3.5 font-medium">Company</th>
-                                        <th className="px-6 py-3.5 font-medium">Details</th>
-                                        <th className="px-6 py-3.5 font-medium">Tags</th>
-                                        <th className="px-6 py-3.5 font-medium">Source</th>
+                                        <th className="px-6 py-3.5 font-medium">Contacto</th>
+                                        <th className="px-6 py-3.5 font-medium">Empresa</th>
+                                        <th className="px-6 py-3.5 font-medium">Detalles</th>
+                                        <th className="px-6 py-3.5 font-medium">Tags (Etiquetas)</th>
+                                        <th className="px-6 py-3.5 font-medium">Origen</th>
                                         <th className="px-6 py-3.5 font-medium text-right">
-                                            Deals
+                                            Deals (Tratos)
                                         </th>
                                         <th className="px-6 py-3.5 font-medium text-right">
-                                            Actions
+                                            Acciones
                                         </th>
                                     </tr>
                                 </thead>
@@ -263,7 +263,7 @@ export default function ContactsIndex({
                                                                 setModalOpen(true);
                                                             }}
                                                             className="p-1.5 rounded-lg text-terrazzo-600 hover:text-terrazzo-900 hover:bg-terrazzo-100"
-                                                            title="Edit contact"
+                                                            title="Editar contacto"
                                                         >
                                                             <Pencil className="h-4 w-4" />
                                                         </button>
@@ -271,7 +271,7 @@ export default function ContactsIndex({
                                                             type="button"
                                                             onClick={() => handleDelete(contact)}
                                                             className="p-1.5 rounded-lg text-terrazzo-600 hover:text-rose-600 hover:bg-rose-50"
-                                                            title="Delete contact"
+                                                            title="Eliminar contacto"
                                                         >
                                                             <Trash2 className="h-4 w-4" />
                                                         </button>
@@ -288,8 +288,8 @@ export default function ContactsIndex({
                     {contacts.last_page > 1 && (
                         <div className="px-6 py-4 border-t border-terrazzo-200 flex items-center justify-between text-xs text-terrazzo-600">
                             <span>
-                                Showing {contacts.from ?? 0} to {contacts.to ?? 0} of{' '}
-                                {contacts.total} contacts
+                                Mostrando {contacts.from ?? 0} a {contacts.to ?? 0} de{' '}
+                                {contacts.total} contactos
                             </span>
                             <div className="flex items-center gap-1">
                                 {contacts.links.map((link, index) =>

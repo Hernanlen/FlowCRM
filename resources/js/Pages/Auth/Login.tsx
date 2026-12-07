@@ -28,7 +28,7 @@ export default function Login() {
 
     return (
         <div className="min-h-screen text-terrazzo-900 flex items-center justify-center p-4">
-            <Head title="Sign In — FlowCRM" />
+            <Head title="Iniciar Sesión — FlowCRM" />
 
             <div className="w-full max-w-md clay-card p-8 space-y-6">
                 <div className="flex items-center gap-3.5">
@@ -37,10 +37,10 @@ export default function Login() {
                     </div>
                     <div>
                         <h1 className="text-lg font-bold text-terrazzo-900">
-                            Sign in to FlowCRM
+                            Iniciar sesión en FlowCRM
                         </h1>
                         <p className="text-xs text-terrazzo-600">
-                            Terrazzo Clay Edition · Pipeline & Workflow Studio
+                            Edición Terrazzo Clay · Pipeline (Embudo) y Estudio de Flujos
                         </p>
                     </div>
                 </div>
@@ -48,7 +48,7 @@ export default function Login() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
                         <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                            Email
+                            Correo electrónico
                         </label>
                         <input
                             type="email"
@@ -64,7 +64,7 @@ export default function Login() {
 
                     <div>
                         <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                            Password
+                            Contraseña
                         </label>
                         <input
                             type="password"
@@ -82,7 +82,7 @@ export default function Login() {
                             onChange={(e) => setRemember(e.target.checked)}
                             className="rounded border-terrazzo-300 bg-white text-terracotta-500 focus:ring-terracotta-500"
                         />
-                        Keep me signed in
+                        Mantener sesión iniciada
                     </label>
 
                     <button
@@ -91,23 +91,23 @@ export default function Login() {
                         className="clay-btn-primary w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
                     >
                         <LogIn className="h-4 w-4" />
-                        {processing ? 'Signing in...' : 'Sign In'}
+                        {processing ? 'Iniciando sesión...' : 'Iniciar Sesión'}
                     </button>
                 </form>
 
                 <div className="rounded-xl border border-terrazzo-200 bg-terrazzo-100/70 p-3 text-xs text-terrazzo-700">
-                    Demo credentials:{' '}
+                    Credenciales Demo:{' '}
                     <code className="text-terracotta-700 font-semibold">admin@flowcrm.local</code> /{' '}
                     <code className="text-terracotta-700 font-semibold">password</code>
                 </div>
 
                 <div className="text-center text-xs text-terrazzo-600">
-                    Need a new workspace?{' '}
+                    ¿Necesitas un nuevo workspace (espacio de trabajo)?{' '}
                     <Link
                         href="/register"
                         className="text-terracotta-600 hover:text-terracotta-700 font-medium"
                     >
-                        Create an account
+                        Crear cuenta
                     </Link>
                 </div>
 

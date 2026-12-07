@@ -13,11 +13,11 @@ enum DealStage: string
     public function label(): string
     {
         return match ($this) {
-            self::Lead => 'Lead',
-            self::Contacted => 'Contacted',
-            self::Proposal => 'Proposal',
-            self::Won => 'Won',
-            self::Lost => 'Lost',
+            self::Lead => 'Lead (Prospecto)',
+            self::Contacted => 'Contactado',
+            self::Proposal => 'Propuesta',
+            self::Won => 'Ganado',
+            self::Lost => 'Perdido',
         };
     }
 

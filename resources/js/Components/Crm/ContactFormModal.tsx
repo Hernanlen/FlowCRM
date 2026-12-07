@@ -122,7 +122,7 @@ export default function ContactFormModal({
             <div className="w-full max-w-xl rounded-2xl border border-terrazzo-200 bg-white shadow-2xl overflow-hidden">
                 <div className="flex items-center justify-between px-6 py-4 border-b border-terrazzo-200">
                     <h2 className="text-base font-semibold text-terrazzo-900">
-                        {contact ? 'Edit Contact' : 'New Contact'}
+                        {contact ? 'Editar Contacto' : 'Nuevo Contacto'}
                     </h2>
                     <button
                         type="button"
@@ -136,14 +136,14 @@ export default function ContactFormModal({
                 <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <Field
-                            label="First Name *"
+                            label="Nombre *"
                             value={firstName}
                             onChange={setFirstName}
                             error={errors.first_name}
                             required
                         />
                         <Field
-                            label="Last Name"
+                            label="Apellido"
                             value={lastName}
                             onChange={setLastName}
                             error={errors.last_name}
@@ -152,14 +152,14 @@ export default function ContactFormModal({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <Field
-                            label="Email"
+                            label="Correo electrónico"
                             type="email"
                             value={email}
                             onChange={setEmail}
                             error={errors.email}
                         />
                         <Field
-                            label="Phone"
+                            label="Teléfono"
                             value={phone}
                             onChange={setPhone}
                             error={errors.phone}
@@ -168,13 +168,13 @@ export default function ContactFormModal({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <Field
-                            label="Company"
+                            label="Empresa"
                             value={company}
                             onChange={setCompany}
                             error={errors.company}
                         />
                         <Field
-                            label="Job Title"
+                            label="Cargo"
                             value={jobTitle}
                             onChange={setJobTitle}
                             error={errors.job_title}
@@ -184,7 +184,7 @@ export default function ContactFormModal({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                Source
+                                Origen
                             </label>
                             <select
                                 value={source}
@@ -192,17 +192,17 @@ export default function ContactFormModal({
                                 className="w-full rounded-xl border border-terrazzo-300 bg-terrazzo-50 px-3 py-2 text-sm text-terrazzo-900 focus:border-terracotta-500 focus:outline-none"
                             >
                                 <option value="manual">Manual</option>
-                                <option value="webhook">Webhook</option>
-                                <option value="workflow">Workflow</option>
-                                <option value="import">Import</option>
+                                <option value="webhook">Webhook (Disparador web)</option>
+                                <option value="workflow">Workflow (Flujo)</option>
+                                <option value="import">Importación</option>
                             </select>
                         </div>
 
                         <Field
-                            label="Tags (comma separated)"
+                            label="Tags (Etiquetas separadas por coma)"
                             value={tagsInput}
                             onChange={setTagsInput}
-                            placeholder="enterprise, vip, saas"
+                            placeholder="empresa, vip, saas"
                             error={errors.tags}
                         />
                     </div>
@@ -210,7 +210,7 @@ export default function ContactFormModal({
                     <div className="pt-2 border-t border-terrazzo-200">
                         <div className="flex items-center justify-between mb-2">
                             <span className="text-xs font-medium text-terrazzo-700">
-                                Custom Fields (JSONB)
+                                Atributos Personalizados (JSONB)
                             </span>
                             <button
                                 type="button"
@@ -220,13 +220,13 @@ export default function ContactFormModal({
                                 className="inline-flex items-center gap-1 text-xs text-terracotta-600 hover:text-terracotta-700 font-medium"
                             >
                                 <Plus className="h-3.5 w-3.5" />
-                                Add Field
+                                Agregar Campo
                             </button>
                         </div>
 
                         {customFields.length === 0 ? (
                             <p className="text-xs text-terrazzo-500">
-                                No custom attributes added yet.
+                                Aún no se han agregado atributos personalizados.
                             </p>
                         ) : (
                             <div className="space-y-2">
@@ -234,7 +234,7 @@ export default function ContactFormModal({
                                     <div key={index} className="flex items-center gap-2">
                                         <input
                                             type="text"
-                                            placeholder="Key (e.g. plan)"
+                                            placeholder="Clave (ej. plan)"
                                             value={row.key}
                                             onChange={(e) =>
                                                 setCustomFields((prev) =>
@@ -249,7 +249,7 @@ export default function ContactFormModal({
                                         />
                                         <input
                                             type="text"
-                                            placeholder="Value"
+                                            placeholder="Valor"
                                             value={row.value}
                                             onChange={(e) =>
                                                 setCustomFields((prev) =>
@@ -285,7 +285,7 @@ export default function ContactFormModal({
                             onClick={onClose}
                             className="px-4 py-2 rounded-xl border border-terrazzo-300 text-sm text-terrazzo-700 hover:bg-terrazzo-100"
                         >
-                            Cancel
+                            Cancelar
                         </button>
                         <button
                             type="submit"
@@ -293,10 +293,10 @@ export default function ContactFormModal({
                             className="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 disabled:opacity-50 text-sm font-medium text-white shadow-sm"
                         >
                             {processing
-                                ? 'Saving...'
+                                ? 'Guardando...'
                                 : contact
-                                  ? 'Save Changes'
-                                  : 'Create Contact'}
+                                  ? 'Guardar Cambios'
+                                  : 'Crear Contacto'}
                         </button>
                     </div>
                 </form>

@@ -44,7 +44,7 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
     };
 
     const handleDelete = (workflow: WorkflowListItem) => {
-        if (!window.confirm(`Delete workflow "${workflow.name}"?`)) {
+        if (!window.confirm(`¿Eliminar el flujo "${workflow.name}"?`)) {
             return;
         }
 
@@ -55,7 +55,7 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
 
     return (
         <AppLayout
-            title="Automation Workflows"
+            title="Workflows (Flujos de Automatización)"
             actions={
                 <button
                     type="button"
@@ -67,17 +67,17 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
                     className="clay-btn-primary inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold"
                 >
                     <Plus className="h-4 w-4" />
-                    New Workflow
+                    Nuevo Flujo
                 </button>
             }
         >
-            <Head title="Workflows — FlowCRM" />
+            <Head title="Workflows (Flujos) — FlowCRM" />
 
             {workflows.length === 0 ? (
                 <div className="rounded-2xl border border-terrazzo-200 bg-white/90 p-12 text-center space-y-3 shadow-sm">
                     <GitBranch className="h-8 w-8 text-terracotta-500 mx-auto" />
                     <p className="text-sm text-terrazzo-700">
-                        No automation workflows yet.
+                        Aún no hay flujos de automatización.
                     </p>
                     <button
                         type="button"
@@ -85,7 +85,7 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
                         className="inline-flex items-center gap-1.5 text-sm text-terracotta-600 hover:text-terracotta-700 font-medium"
                     >
                         <Plus className="h-4 w-4" />
-                        Create your first visual flow
+                        Crea tu primer flujo visual
                     </button>
                 </div>
             ) : (
@@ -136,7 +136,7 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
                                         }`}
                                     >
                                         <Power className="h-3 w-3" />
-                                        {workflow.is_active ? 'Active' : 'Paused'}
+                                        {workflow.is_active ? 'Activo' : 'Pausado'}
                                     </button>
                                 </div>
 
@@ -148,7 +148,7 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
                                         type="button"
                                         onClick={() => handleCopyWebhook(workflow)}
                                         className="text-terrazzo-600 hover:text-terrazzo-900 shrink-0"
-                                        title="Copy full webhook URL"
+                                        title="Copiar URL completa del webhook"
                                     >
                                         {copiedId === workflow.id ? (
                                             <Check className="h-3.5 w-3.5 text-sage-600" />
@@ -161,14 +161,14 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
 
                             <div className="pt-3 border-t border-terrazzo-200 flex items-center justify-between text-xs text-terrazzo-600">
                                 <div className="flex items-center gap-4">
-                                    <span>{workflow.nodes_count} nodes</span>
+                                    <span>{workflow.nodes_count} nodos</span>
                                     <span className="inline-flex items-center gap-1">
                                         <Activity className="h-3.5 w-3.5 text-terracotta-500" />
-                                        {workflow.executions_count} runs
+                                        {workflow.executions_count} ejecuciones
                                     </span>
                                     {workflow.latest_status && (
                                         <span className="capitalize text-terrazzo-900 font-medium">
-                                            Last: {workflow.latest_status}
+                                            Último: {workflow.latest_status}
                                         </span>
                                     )}
                                 </div>
@@ -179,13 +179,13 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
                                         className="inline-flex items-center gap-1.5 rounded-xl border border-terrazzo-300 bg-terrazzo-50 hover:bg-terrazzo-100 px-3 py-1.5 text-xs font-medium text-terrazzo-900"
                                     >
                                         <Pencil className="h-3.5 w-3.5 text-terracotta-600" />
-                                        Open Editor
+                                        Abrir Editor
                                     </Link>
                                     <button
                                         type="button"
                                         onClick={() => handleDelete(workflow)}
                                         className="p-1.5 rounded-lg text-terrazzo-500 hover:text-rose-600 hover:bg-rose-50"
-                                        title="Delete workflow"
+                                        title="Eliminar flujo"
                                     >
                                         <Trash2 className="h-4 w-4" />
                                     </button>
@@ -202,7 +202,7 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
                     <div className="w-full max-w-md rounded-2xl border border-terrazzo-200 bg-white shadow-2xl overflow-hidden">
                         <div className="flex items-center justify-between px-6 py-4 border-b border-terrazzo-200">
                             <h2 className="text-base font-semibold text-terrazzo-900">
-                                Create Workflow
+                                Crear Flujo (Workflow)
                             </h2>
                             <button
                                 type="button"
@@ -216,13 +216,13 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
                         <form onSubmit={handleCreate} className="p-6 space-y-4">
                             <div>
                                 <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                    Workflow Name *
+                                    Nombre del Flujo *
                                 </label>
                                 <input
                                     type="text"
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
-                                    placeholder="Inbound Lead Sync"
+                                    placeholder="Sincronización de Leads Entrantes"
                                     required
                                     className="w-full rounded-xl border border-terrazzo-300 bg-terrazzo-50 px-3 py-2 text-sm text-terrazzo-900 placeholder-terrazzo-400 focus:border-terracotta-500 focus:outline-none"
                                 />
@@ -230,13 +230,13 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
 
                             <div>
                                 <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                    Description
+                                    Descripción
                                 </label>
                                 <textarea
                                     rows={3}
                                     value={description}
                                     onChange={(e) => setDescription(e.target.value)}
-                                    placeholder="Captures webhook leads and alerts Slack..."
+                                    placeholder="Captura leads por webhook y notifica a Slack..."
                                     className="w-full rounded-xl border border-terrazzo-300 bg-terrazzo-50 px-3 py-2 text-sm text-terrazzo-900 placeholder-terrazzo-400 focus:border-terracotta-500 focus:outline-none"
                                 />
                             </div>
@@ -247,14 +247,14 @@ export default function WorkflowsIndex({ workflows }: WorkflowsIndexProps) {
                                     onClick={() => setCreateOpen(false)}
                                     className="px-4 py-2 rounded-xl border border-terrazzo-300 text-sm text-terrazzo-700 hover:bg-terrazzo-100"
                                 >
-                                    Cancel
+                                    Cancelar
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={creating}
                                     className="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 disabled:opacity-50 text-sm font-medium text-white shadow-sm"
                                 >
-                                    {creating ? 'Creating...' : 'Create & Open Canvas'}
+                                    {creating ? 'Creando...' : 'Crear y Abrir Lienzo'}
                                 </button>
                             </div>
                         </form>

@@ -10,6 +10,7 @@ import {
     CircleDot,
     Copy,
     DollarSign,
+    Film,
     GitBranch,
     Kanban,
     KeyRound,
@@ -116,7 +117,7 @@ interface DashboardProps {
 
 const STAGE_COLORS: Record<DealStageValue, { label: string; bar: string; pill: string }> = {
     lead: {
-        label: 'Nuevo Lead',
+        label: 'Lead (Prospecto)',
         bar: 'bg-[#d4a574]',
         pill: 'bg-[#f4ece3] text-[#8a5d3b] border-[#e6d5c1]',
     },
@@ -142,8 +143,16 @@ const STAGE_COLORS: Record<DealStageValue, { label: string; bar: string; pill: s
     },
 };
 
+const EXECUTION_STATUS_LABELS: Record<string, string> = {
+    completed: 'completado',
+    failed: 'fallido',
+    running: 'en ejecución',
+    pending: 'pendiente',
+    cancelled: 'cancelado',
+};
+
 function formatCurrency(value: number): string {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('es-ES', {
         style: 'currency',
         currency: 'USD',
         maximumFractionDigits: 0,
@@ -281,7 +290,7 @@ export default function Dashboard({
         {
             id: 'credentials',
             done: stats.credentialsCount > 0,
-            title: 'Guardar una credencial o API Key cifrada',
+            title: 'Guardar una credencial o API Key (Clave API) cifrada',
             meta: `${stats.credentialsCount} credenciales en bóveda`,
             href: '/credentials',
             cta: 'Abrir bóveda',
@@ -289,7 +298,7 @@ export default function Dashboard({
         {
             id: 'execution',
             done: stats.executionsCount > 0,
-            title: 'Disparar la primera ejecución vía Webhook',
+            title: 'Disparar la primera ejecución vía Webhook (Disparador web)',
             meta: `${stats.executionsCount} ejecuciones procesadas`,
             href: sampleWorkflow ? `/workflows/${sampleWorkflow.id}/edit` : '/workflows',
             cta: 'Probar flujo',
@@ -300,7 +309,7 @@ export default function Dashboard({
 
     return (
         <AppLayout
-            title="Panel de Control"
+            title="Dashboard (Panel de Control)"
             actions={
                 <div className="flex flex-wrap items-center gap-2">
                     <button
@@ -317,19 +326,19 @@ export default function Dashboard({
                         className="clay-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs"
                     >
                         <Plus className="h-3.5 w-3.5" />
-                        Nuevo Deal
+                        Nuevo Deal (Oportunidad)
                     </button>
                     <Link
-                        href="/workflows/create"
+                        href="/workflows"
                         className="clay-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs"
                     >
                         <GitBranch className="h-3.5 w-3.5" />
-                        Nuevo Flujo
+                        Workflows (Flujos)
                     </Link>
                 </div>
             }
         >
-            <Head title="Dashboard — FlowCRM" />
+            <Head title="Dashboard (Panel de Control) — FlowCRM" />
 
             <div className="space-y-6">
                 {/* Hero Terrazzo Clay Card */}
@@ -339,7 +348,7 @@ export default function Dashboard({
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="clay-pill clay-hover inline-flex items-center gap-1.5 border border-[#e5d5c3] bg-[#faf3ea] px-3 py-1 text-xs font-semibold text-[#964f33]">
                                     <Sparkles className="h-3.5 w-3.5 text-[#c86642]" />
-                                    {auth.currentWorkspace?.name ?? 'Workspace Principal'}
+                                    {auth.currentWorkspace?.name ?? 'Workspace (Espacio) Principal'}
                                 </span>
                                 <span className="clay-pill inline-flex items-center gap-1.5 border border-[#c7ddd2] bg-[#eaf4ef] px-3 py-1 text-xs font-semibold text-[#33604b]">
                                     <CheckCircle2 className="h-3.5 w-3.5" />
@@ -378,7 +387,7 @@ export default function Dashboard({
                                     href="/deals"
                                     className="clay-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 text-xs"
                                 >
-                                    Abrir Pipeline Kanban
+                                    Abrir Pipeline (Embudo) Kanban
                                     <ArrowRight className="h-3.5 w-3.5" />
                                 </Link>
                             </div>
@@ -387,12 +396,93 @@ export default function Dashboard({
                         <div className="lg:col-span-5">
                             <div className="clay-card-soft clay-hover overflow-hidden p-2">
                                 <img
-                                    src="/images/hero-clay.jpg"
-                                    alt="FlowCRM Terrazzo Clay Illustration"
+                                    src="/images/hero-flowcrm-clay.jpg"
+                                    alt="Ilustración Claymorfismo de FlowCRM en estilo Terrazzo"
                                     className="h-48 w-full rounded-2xl object-cover sm:h-56"
                                 />
                             </div>
                         </div>
+                    </div>
+                </section>
+
+                {/* Video Representativo en el Dashboard + Tarjetas Visuales */}
+                <section className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
+                    <div className="clay-card clay-hover clay-reveal clay-delay-1 p-6 space-y-4 lg:col-span-7">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#c86642]">
+                                    <Film className="h-3.5 w-3.5" />
+                                    Video Representativo
+                                </span>
+                                <h3 className="mt-0.5 text-base font-bold text-[#2b2623]">
+                                    Flujo en acción: Webhook (Disparador) → CRM Kanban → Redis
+                                </h3>
+                            </div>
+                            <span className="clay-pill border border-[#c7ddd2] bg-[#eaf4ef] px-3 py-1 text-[11px] font-semibold text-[#33604b]">
+                                Loop de 7.5s (Bucle)
+                            </span>
+                        </div>
+
+                        <div className="overflow-hidden rounded-2xl border border-[#dfd2c2] bg-[#f4ece2] shadow-inner">
+                            <video
+                                controls
+                                autoPlay
+                                muted
+                                loop
+                                playsInline
+                                poster="/images/hero-flowcrm-clay.jpg"
+                                className="block aspect-video w-full object-cover"
+                            >
+                                <source src="/videos/flowcrm-demo.mp4" type="video/mp4" />
+                                Tu navegador no soporta la reproducción de video HTML5.
+                            </video>
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+                        <Link
+                            href="/deals"
+                            className="clay-card clay-hover clay-reveal clay-delay-2 flex flex-col items-center gap-4 p-4 sm:flex-row"
+                        >
+                            <img
+                                src="/images/kanban-clay-board.jpg"
+                                alt="Tablero Kanban CRM en Claymorfismo"
+                                className="h-28 w-full shrink-0 rounded-2xl border border-[#dfd2c2] object-cover sm:w-40"
+                            />
+                            <div className="space-y-1">
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-[#c86642]">
+                                    Módulo CRM Kanban
+                                </span>
+                                <h4 className="text-sm font-bold text-[#2b2623]">
+                                    Pipeline (Embudo) Interactivo
+                                </h4>
+                                <p className="text-xs leading-relaxed text-[#6b6258]">
+                                    Arrastra oportunidades entre etapas con actualización inmediata en PostgreSQL.
+                                </p>
+                            </div>
+                        </Link>
+
+                        <Link
+                            href="/workflows"
+                            className="clay-card clay-hover clay-reveal clay-delay-3 flex flex-col items-center gap-4 p-4 sm:flex-row"
+                        >
+                            <img
+                                src="/images/workflow-clay-nodes.jpg"
+                                alt="Estudio visual de nodos en Claymorfismo"
+                                className="h-28 w-full shrink-0 rounded-2xl border border-[#dfd2c2] object-cover sm:w-40"
+                            />
+                            <div className="space-y-1">
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-[#4f7f67]">
+                                    Automatización Visual
+                                </span>
+                                <h4 className="text-sm font-bold text-[#2b2623]">
+                                    Workflow Studio (Estudio de Flujos)
+                                </h4>
+                                <p className="text-xs leading-relaxed text-[#6b6258]">
+                                    Conecta disparadores Webhook, condiciones y peticiones HTTP cifradas.
+                                </p>
+                            </div>
+                        </Link>
                     </div>
                 </section>
 
@@ -402,7 +492,7 @@ export default function Dashboard({
                         <div className="flex items-start justify-between">
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wider text-[#8a7d6f]">
-                                    Pipeline Activo
+                                    Pipeline (Embudo Activo)
                                 </p>
                                 <p className="mt-2 text-2xl font-bold text-[#2b2623]">
                                     {formatCurrency(stats.pipelineValue)}
@@ -422,7 +512,7 @@ export default function Dashboard({
                         <div className="flex items-start justify-between">
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wider text-[#8a7d6f]">
-                                    Win Rate (Cierre)
+                                    Win Rate (Tasa de cierre)
                                 </p>
                                 <p className="mt-2 text-2xl font-bold text-[#2b2623]">
                                     {stats.winRate}%
@@ -527,19 +617,19 @@ export default function Dashboard({
 
                             <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
                                 <div className="clay-card-soft clay-hover p-3">
-                                    <span className="text-[#5e7c6c] font-semibold">Ganado ({wonPct}%)</span>
+                                    <span className="font-semibold text-[#5e7c6c]">Ganado ({wonPct}%)</span>
                                     <p className="mt-0.5 text-sm font-bold text-[#2b2623]">
                                         {formatCurrency(stats.wonValue)}
                                     </p>
                                 </div>
                                 <div className="clay-card-soft clay-hover p-3">
-                                    <span className="text-[#c0633e] font-semibold">En curso ({openPct}%)</span>
+                                    <span className="font-semibold text-[#c0633e]">En curso ({openPct}%)</span>
                                     <p className="mt-0.5 text-sm font-bold text-[#2b2623]">
                                         {formatCurrency(openValue)}
                                     </p>
                                 </div>
                                 <div className="clay-card-soft clay-hover p-3">
-                                    <span className="text-[#8a5d56] font-semibold">Perdido ({lostPct}%)</span>
+                                    <span className="font-semibold text-[#8a5d56]">Perdido ({lostPct}%)</span>
                                     <p className="mt-0.5 text-sm font-bold text-[#2b2623]">
                                         {formatCurrency(stats.lostValue)}
                                     </p>
@@ -588,7 +678,7 @@ export default function Dashboard({
                                     Lista de Arranque para Clientes
                                 </h3>
                                 <p className="text-xs text-[#756b61]">
-                                    Estado real de implementación en tu workspace
+                                    Estado real de implementación en tu workspace (espacio de trabajo)
                                 </p>
                             </div>
                             <span className="clay-pill border border-[#d6e4dc] bg-[#eaf4ee] px-3 py-1 text-xs font-bold text-[#2d5a44]">
@@ -642,7 +732,7 @@ export default function Dashboard({
                             <div className="flex items-center gap-2">
                                 <CalendarClock className="h-4 w-4 text-[#c86642]" />
                                 <h3 className="text-base font-bold text-[#2b2623]">
-                                    Próximos Cierres & Seguimiento
+                                    Próximos Cierres y Seguimiento
                                 </h3>
                             </div>
                             <button
@@ -650,7 +740,7 @@ export default function Dashboard({
                                 onClick={() => setIsDealModalOpen(true)}
                                 className="text-xs font-semibold text-[#c86642] hover:underline"
                             >
-                                + Agregar Deal
+                                + Agregar Deal (Oportunidad)
                             </button>
                         </div>
                         <p className="mt-1 text-xs text-[#756b61]">
@@ -715,7 +805,7 @@ export default function Dashboard({
                             <div className="flex items-center gap-2">
                                 <GitBranch className="h-4 w-4 text-[#4f7f67]" />
                                 <h3 className="text-base font-bold text-[#2b2623]">
-                                    Flujos de Automatización — Control Rápido
+                                    Workflows (Flujos) — Control Rápido
                                 </h3>
                             </div>
                             <Link
@@ -726,14 +816,14 @@ export default function Dashboard({
                             </Link>
                         </div>
                         <p className="mt-1 text-xs text-[#756b61]">
-                            Activa, pausa o copia la URL del webhook de tus flujos sin salir del panel
+                            Activa, pausa o copia la URL del webhook (disparador web) sin salir del panel
                         </p>
 
                         <div className="mt-4 space-y-2.5">
                             {workflows.length === 0 ? (
                                 <div className="clay-card-soft p-6 text-center text-xs text-[#756b61]">
                                     Aún no tienes flujos creados.{' '}
-                                    <Link href="/workflows/create" className="font-semibold text-[#c86642]">
+                                    <Link href="/workflows" className="font-semibold text-[#c86642]">
                                         Crea el primero aquí
                                     </Link>
                                     .
@@ -763,7 +853,7 @@ export default function Dashboard({
                                                 </span>
                                             </div>
                                             <p className="mt-0.5 text-[11px] text-[#7a7066]">
-                                                {wf.executions_count} ejecuciones · Token{' '}
+                                                {wf.executions_count} ejecuciones · Token (Clave){' '}
                                                 <code className="rounded bg-[#efe6da] px-1.5 py-0.5 text-[10px]">
                                                     {wf.webhook_token.slice(0, 10)}...
                                                 </code>
@@ -867,7 +957,7 @@ export default function Dashboard({
                                 href="/deals"
                                 className="text-xs font-semibold text-[#c86642] hover:underline"
                             >
-                                Pipeline
+                                Pipeline (Embudo)
                             </Link>
                         </div>
                         <div className="mt-4 space-y-2.5">
@@ -904,10 +994,10 @@ export default function Dashboard({
                                 <h3 className="text-sm font-bold text-[#2b2623]">Ejecuciones Recientes</h3>
                             </div>
                             <Link
-                                href="/executions"
+                                href="/workflows"
                                 className="text-xs font-semibold text-[#c86642] hover:underline"
                             >
-                                Historial
+                                Flujos
                             </Link>
                         </div>
                         <div className="mt-4 space-y-2.5">
@@ -917,16 +1007,17 @@ export default function Dashboard({
                                 recentExecutions.map((exec) => {
                                     const isSuccess = exec.status === 'completed';
                                     const isFailed = exec.status === 'failed';
+                                    const statusText = EXECUTION_STATUS_LABELS[exec.status] ?? exec.status;
 
                                     return (
                                         <Link
                                             key={exec.id}
-                                            href={`/executions/${exec.id}`}
+                                            href={`/workflows/${exec.workflow_id}/edit`}
                                             className="clay-card-soft clay-hover flex items-center justify-between gap-2 p-3"
                                         >
                                             <div className="min-w-0">
                                                 <p className="truncate text-xs font-semibold text-[#2b2623]">
-                                                    {exec.workflow?.name ?? `Workflow #${exec.workflow_id}`}
+                                                    {exec.workflow?.name ?? `Flujo #${exec.workflow_id}`}
                                                 </p>
                                                 <p className="text-[11px] text-[#7a7066]">
                                                     {exec.trigger_type} ·{' '}
@@ -934,7 +1025,7 @@ export default function Dashboard({
                                                 </p>
                                             </div>
                                             <span
-                                                className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                                                className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold capitalize ${
                                                     isSuccess
                                                         ? 'border-[#b9dcc9] bg-[#e2f2e9] text-[#2d5a44]'
                                                         : isFailed
@@ -943,7 +1034,7 @@ export default function Dashboard({
                                                 }`}
                                             >
                                                 {isFailed && <AlertTriangle className="h-2.5 w-2.5" />}
-                                                {exec.status}
+                                                {statusText}
                                             </span>
                                         </Link>
                                     );
@@ -962,11 +1053,11 @@ export default function Dashboard({
                             </div>
                             <div>
                                 <h3 className="text-sm font-bold text-[#2b2623]">
-                                    Prueba tu Webhook en vivo{' '}
+                                    Prueba tu Webhook (Disparador web) en vivo{' '}
                                     {sampleWorkflow ? `(${sampleWorkflow.name})` : ''}
                                 </h3>
                                 <p className="text-xs text-[#756b61]">
-                                    Envía un lead JSON desde tu terminal, formulario web o Zapier/Make
+                                    Envía un lead (prospecto) JSON desde tu terminal, formulario web o Zapier/Make
                                 </p>
                             </div>
                         </div>

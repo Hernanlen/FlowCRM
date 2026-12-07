@@ -100,7 +100,7 @@ export default function DealFormModal({
             <div className="w-full max-w-lg rounded-2xl border border-terrazzo-200 bg-white shadow-2xl overflow-hidden">
                 <div className="flex items-center justify-between px-6 py-4 border-b border-terrazzo-200">
                     <h2 className="text-base font-semibold text-terrazzo-900">
-                        {deal ? 'Edit Deal' : 'New Deal'}
+                        {deal ? 'Editar Deal (Oportunidad)' : 'Nuevo Deal (Oportunidad)'}
                     </h2>
                     <button
                         type="button"
@@ -114,13 +114,13 @@ export default function DealFormModal({
                 <form onSubmit={handleSubmit} className="p-6 space-y-4">
                     <div>
                         <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                            Deal Title *
+                            Título del Deal (Oportunidad) *
                         </label>
                         <input
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="Acme Annual License"
+                            placeholder="Licencia Anual Acme"
                             required
                             className="w-full rounded-xl border border-terrazzo-300 bg-terrazzo-50 px-3 py-2 text-sm text-terrazzo-900 placeholder-terrazzo-400 focus:border-terracotta-500 focus:outline-none"
                         />
@@ -132,7 +132,7 @@ export default function DealFormModal({
                     <div className="grid grid-cols-2 gap-4">
                         <div>
                             <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                Value *
+                                Valor *
                             </label>
                             <input
                                 type="number"
@@ -150,7 +150,7 @@ export default function DealFormModal({
 
                         <div>
                             <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                Currency
+                                Moneda
                             </label>
                             <select
                                 value={currency}
@@ -168,7 +168,7 @@ export default function DealFormModal({
                     <div className="grid grid-cols-2 gap-4">
                         <div>
                             <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                Stage *
+                                Etapa *
                             </label>
                             <select
                                 value={stage}
@@ -188,7 +188,7 @@ export default function DealFormModal({
 
                         <div>
                             <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                Expected Close Date
+                                Fecha Estimada de Cierre
                             </label>
                             <input
                                 type="date"
@@ -201,14 +201,14 @@ export default function DealFormModal({
 
                     <div>
                         <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                            Associated Contact
+                            Contacto Asociado
                         </label>
                         <select
                             value={contactId}
                             onChange={(e) => setContactId(e.target.value)}
                             className="w-full rounded-xl border border-terrazzo-300 bg-terrazzo-50 px-3 py-2 text-sm text-terrazzo-900 focus:border-terracotta-500 focus:outline-none"
                         >
-                            <option value="">— No Contact —</option>
+                            <option value="">— Sin contacto —</option>
                             {contacts.map((c) => (
                                 <option key={c.id} value={c.id}>
                                     {`${c.first_name} ${c.last_name ?? ''}`.trim()}
@@ -227,14 +227,14 @@ export default function DealFormModal({
                             onClick={onClose}
                             className="px-4 py-2 rounded-xl border border-terrazzo-300 text-sm text-terrazzo-700 hover:bg-terrazzo-100"
                         >
-                            Cancel
+                            Cancelar
                         </button>
                         <button
                             type="submit"
                             disabled={processing}
                             className="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 disabled:opacity-50 text-sm font-medium text-white shadow-sm"
                         >
-                            {processing ? 'Saving...' : deal ? 'Save Deal' : 'Create Deal'}
+                            {processing ? 'Guardando...' : deal ? 'Guardar Cambios' : 'Crear Deal (Oportunidad)'}
                         </button>
                     </div>
                 </form>

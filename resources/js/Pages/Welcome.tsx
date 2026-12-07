@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     Activity,
     ArrowRight,
@@ -16,6 +16,7 @@ import {
     KeyRound,
     Layers,
     LogIn,
+    LogOut,
     Sparkles,
     Terminal,
     UserPlus,
@@ -88,13 +89,23 @@ export default function Welcome({ isAuthenticated }: WelcomeProps) {
                             Nodos y Webhooks
                         </a>
                         {isAuthenticated ? (
-                            <Link
-                                href="/dashboard"
-                                className="clay-btn-primary inline-flex items-center gap-1.5 px-4 py-2 font-semibold"
-                            >
-                                Ir al Dashboard
-                                <ArrowRight className="h-3.5 w-3.5" />
-                            </Link>
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={() => router.post('/logout')}
+                                    className="clay-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 font-semibold text-terrazzo-800 hover:text-rose-700"
+                                >
+                                    <LogOut className="h-3.5 w-3.5 text-terracotta-500" />
+                                    Desvincular sesión
+                                </button>
+                                <Link
+                                    href="/dashboard"
+                                    className="clay-btn-primary inline-flex items-center gap-1.5 px-4 py-2 font-semibold"
+                                >
+                                    Ir al Dashboard
+                                    <ArrowRight className="h-3.5 w-3.5" />
+                                </Link>
+                            </>
                         ) : (
                             <>
                                 <Link
@@ -134,10 +145,10 @@ export default function Welcome({ isAuthenticated }: WelcomeProps) {
                         </div>
 
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                            <ModulePill icon={<Users className="h-3.5 w-3.5 text-cobalt-600" />} label="Contacts JSONB" />
-                            <ModulePill icon={<Kanban className="h-3.5 w-3.5 text-terracotta-600" />} label="Kanban Deals" />
-                            <ModulePill icon={<GitBranch className="h-3.5 w-3.5 text-ochre-600" />} label="React Flow" />
-                            <ModulePill icon={<KeyRound className="h-3.5 w-3.5 text-sage-600" />} label="AES Vault" />
+                            <ModulePill icon={<Users className="h-3.5 w-3.5 text-cobalt-600" />} label="Contactos JSONB" />
+                            <ModulePill icon={<Kanban className="h-3.5 w-3.5 text-terracotta-600" />} label="Kanban de Deals (Tratos)" />
+                            <ModulePill icon={<GitBranch className="h-3.5 w-3.5 text-ochre-600" />} label="React Flow (Flujos)" />
+                            <ModulePill icon={<KeyRound className="h-3.5 w-3.5 text-sage-600" />} label="Bóveda AES-256" />
                         </div>
 
                         <div className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -145,16 +156,27 @@ export default function Welcome({ isAuthenticated }: WelcomeProps) {
                                 href={isAuthenticated ? '/dashboard' : '/login'}
                                 className="clay-btn-primary inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold"
                             >
-                                {isAuthenticated ? 'Abrir Command Center' : 'Entrar al Workspace Demo'}
+                                {isAuthenticated ? 'Abrir Panel de Control' : 'Entrar al Workspace Demo'}
                                 <ArrowRight className="h-4 w-4" />
                             </Link>
-                            <Link
-                                href="/register"
-                                className="clay-btn-secondary inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold"
-                            >
-                                <UserPlus className="h-4 w-4 text-terracotta-500" />
-                                Registrar Nuevo Workspace
-                            </Link>
+                            {isAuthenticated ? (
+                                <button
+                                    type="button"
+                                    onClick={() => router.post('/logout')}
+                                    className="clay-btn-secondary inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-terrazzo-800 hover:text-rose-700"
+                                >
+                                    <LogOut className="h-4 w-4 text-terracotta-500" />
+                                    Desvincular sesión
+                                </button>
+                            ) : (
+                                <Link
+                                    href="/register"
+                                    className="clay-btn-secondary inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold"
+                                >
+                                    <UserPlus className="h-4 w-4 text-terracotta-500" />
+                                    Registrar Nuevo Workspace
+                                </Link>
+                            )}
                         </div>
                     </div>
 
@@ -207,7 +229,7 @@ export default function Welcome({ isAuthenticated }: WelcomeProps) {
                                 </h2>
                             </div>
                             <span className="clay-pill bg-sage-50 border border-sage-200 px-3 py-1 text-[11px] font-semibold text-sage-700">
-                                7.5s Loop
+                                Loop de 7.5s (Bucle)
                             </span>
                         </div>
 
@@ -294,7 +316,7 @@ export default function Welcome({ isAuthenticated }: WelcomeProps) {
                         <UsageStepCard
                             step="02"
                             title="Gestiona el Embudo Kanban"
-                            description="En /deals arrastra oportunidades entre Lead, Contacted, Proposal, Won y Lost. La posición y fecha de cierre (closed_at) se persisten automáticamente."
+                            description="En /deals arrastra oportunidades entre Lead (Prospecto), Contactado, Propuesta, Ganado y Perdido. La posición y fecha de cierre (closed_at) se guardan automáticamente."
                             iconBg="bg-ochre-50 border-ochre-200"
                             icon={<Kanban className="h-5 w-5 text-ochre-600" />}
                         />
@@ -394,7 +416,7 @@ export default function Welcome({ isAuthenticated }: WelcomeProps) {
                         <div className="clay-card-soft p-3.5 space-y-2 text-xs">
                             <div className="flex items-center gap-2 font-medium text-terrazzo-900">
                                 <Database className="h-4 w-4 text-sage-600" />
-                                Infraestructura Cloud-Ready
+                                Infraestructura Cloud-Ready (Lista para la nube)
                             </div>
                             <p className="text-terrazzo-700 leading-relaxed">
                                 Listo para Render (<code className="text-terracotta-700">render.yaml</code>) y Railway (<code className="text-terracotta-700">railway.toml</code>) con dominio propio <code className="text-cobalt-700">{appDomain}</code>.
@@ -413,19 +435,19 @@ export default function Welcome({ isAuthenticated }: WelcomeProps) {
                             https://{appDomain}
                         </span>
                         <span className="text-terrazzo-300">·</span>
-                        <span>Terrazzo Clay Edition · Laravel 11 · React</span>
+                        <span>Edición Terrazzo Clay · Laravel 11 · React</span>
                     </div>
 
                     <div className="flex items-center gap-4">
                         <Link href="/login" className="hover:text-terrazzo-900 transition-colors">
-                            Login
+                            Iniciar sesión
                         </Link>
                         <Link href="/register" className="hover:text-terrazzo-900 transition-colors">
                             Registro
                         </Link>
                         {isAuthenticated && (
                             <Link href="/dashboard" className="text-terracotta-600 hover:text-terracotta-700 font-medium transition-colors">
-                                Dashboard
+                                Dashboard (Panel)
                             </Link>
                         )}
                     </div>

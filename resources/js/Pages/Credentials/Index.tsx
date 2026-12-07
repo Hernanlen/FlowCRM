@@ -59,7 +59,7 @@ export default function CredentialsIndex({
     };
 
     const handleDelete = (cred: Credential) => {
-        if (!window.confirm(`Delete credential "${cred.name}"?`)) {
+        if (!window.confirm(`¿Eliminar la credencial "${cred.name}"?`)) {
             return;
         }
 
@@ -70,7 +70,7 @@ export default function CredentialsIndex({
 
     return (
         <AppLayout
-            title="Credentials Vault"
+            title="Bóveda de Credenciales"
             actions={
                 <button
                     type="button"
@@ -81,35 +81,35 @@ export default function CredentialsIndex({
                     className="clay-btn-primary inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold"
                 >
                     <Plus className="h-4 w-4" />
-                    Add Credential
+                    Agregar Credencial
                 </button>
             }
         >
-            <Head title="Credentials — FlowCRM" />
+            <Head title="Credenciales — FlowCRM" />
 
             <div className="clay-card clay-reveal clay-delay-1 overflow-hidden">
                 {credentials.length === 0 ? (
                     <div className="p-12 text-center space-y-3">
                         <KeyRound className="h-8 w-8 text-terracotta-500 mx-auto" />
                         <p className="text-sm text-terrazzo-800">
-                            No encrypted credentials saved yet.
+                            Aún no hay credenciales cifradas guardadas.
                         </p>
                         <p className="text-xs text-terrazzo-600 max-w-md mx-auto">
-                            Store Bearer tokens, API keys, or Basic Auth secrets here to
-                            reuse them inside HttpRequestNode steps without hardcoding keys
-                            in workflow JSON definitions.
+                            Guarda tokens Bearer (Tokens de acceso), API Keys (Claves API) o
+                            credenciales Basic Auth (Autenticación básica) para reutilizarlas
+                            en nodos HTTP sin exponer secretos en el JSON del flujo.
                         </p>
                     </div>
                 ) : (
                     <table className="w-full text-left text-sm">
                         <thead className="border-b border-terrazzo-200 bg-terrazzo-100/70 text-xs uppercase tracking-wider text-terrazzo-600">
                             <tr>
-                                <th className="px-6 py-3.5 font-medium">Name</th>
-                                <th className="px-6 py-3.5 font-medium">Type</th>
-                                <th className="px-6 py-3.5 font-medium">Encryption</th>
-                                <th className="px-6 py-3.5 font-medium">Last Used</th>
+                                <th className="px-6 py-3.5 font-medium">Nombre</th>
+                                <th className="px-6 py-3.5 font-medium">Tipo</th>
+                                <th className="px-6 py-3.5 font-medium">Cifrado</th>
+                                <th className="px-6 py-3.5 font-medium">Último uso</th>
                                 <th className="px-6 py-3.5 font-medium text-right">
-                                    Actions
+                                    Acciones
                                 </th>
                             </tr>
                         </thead>
@@ -127,20 +127,20 @@ export default function CredentialsIndex({
                                     <td className="px-6 py-4">
                                         <span className="inline-flex items-center gap-1.5 text-xs text-sage-700">
                                             <ShieldCheck className="h-4 w-4 text-sage-600" />
-                                            AES-256 Encrypted
+                                            Cifrado AES-256
                                         </span>
                                     </td>
                                     <td className="px-6 py-4 text-xs text-terrazzo-600">
                                         {cred.last_used_at
                                             ? cred.last_used_at.slice(0, 19).replace('T', ' ')
-                                            : 'Never'}
+                                            : 'Nunca'}
                                     </td>
                                     <td className="px-6 py-4 text-right">
                                         <button
                                             type="button"
                                             onClick={() => handleDelete(cred)}
                                             className="p-1.5 rounded-lg text-terrazzo-500 hover:text-rose-600 hover:bg-rose-50"
-                                            title="Delete credential"
+                                            title="Eliminar credencial"
                                         >
                                             <Trash2 className="h-4 w-4" />
                                         </button>
@@ -157,7 +157,7 @@ export default function CredentialsIndex({
                     <div className="w-full max-w-md rounded-2xl border border-terrazzo-200 bg-white shadow-2xl overflow-hidden">
                         <div className="flex items-center justify-between px-6 py-4 border-b border-terrazzo-200">
                             <h2 className="text-base font-semibold text-terrazzo-900">
-                                New Encrypted Credential
+                                Nueva Credencial Cifrada
                             </h2>
                             <button
                                 type="button"
@@ -171,13 +171,13 @@ export default function CredentialsIndex({
                         <form onSubmit={handleSubmit} className="p-6 space-y-4">
                             <div>
                                 <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                    Name *
+                                    Nombre *
                                 </label>
                                 <input
                                     type="text"
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
-                                    placeholder="Slack Bot Token"
+                                    placeholder="Token Bot Slack"
                                     required
                                     className="w-full rounded-xl border border-terrazzo-300 bg-terrazzo-50 px-3 py-2 text-sm text-terrazzo-900 focus:border-terracotta-500 focus:outline-none"
                                 />
@@ -185,7 +185,7 @@ export default function CredentialsIndex({
 
                             <div>
                                 <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                    Auth Type *
+                                    Tipo de Autenticación *
                                 </label>
                                 <select
                                     value={type}
@@ -194,16 +194,16 @@ export default function CredentialsIndex({
                                     }
                                     className="w-full rounded-xl border border-terrazzo-300 bg-terrazzo-50 px-3 py-2 text-sm text-terrazzo-900 focus:border-terracotta-500 focus:outline-none"
                                 >
-                                    <option value="bearer_token">Bearer Token</option>
-                                    <option value="api_key">API Key Header</option>
-                                    <option value="basic_auth">Basic Auth</option>
+                                    <option value="bearer_token">Bearer Token (Token de acceso)</option>
+                                    <option value="api_key">API Key Header (Encabezado clave API)</option>
+                                    <option value="basic_auth">Basic Auth (Usuario y contraseña)</option>
                                 </select>
                             </div>
 
                             {type === 'bearer_token' && (
                                 <div>
                                     <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                        Token *
+                                        Token (Clave) *
                                     </label>
                                     <input
                                         type="password"
@@ -219,7 +219,7 @@ export default function CredentialsIndex({
                                 <>
                                     <div>
                                         <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                            Header Name *
+                                            Nombre del Header (Encabezado) *
                                         </label>
                                         <input
                                             type="text"
@@ -231,7 +231,7 @@ export default function CredentialsIndex({
                                     </div>
                                     <div>
                                         <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                            API Key Value *
+                                            Valor de API Key (Clave API) *
                                         </label>
                                         <input
                                             type="password"
@@ -248,7 +248,7 @@ export default function CredentialsIndex({
                                 <>
                                     <div>
                                         <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                            Username *
+                                            Usuario *
                                         </label>
                                         <input
                                             type="text"
@@ -260,7 +260,7 @@ export default function CredentialsIndex({
                                     </div>
                                     <div>
                                         <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                            Password *
+                                            Contraseña *
                                         </label>
                                         <input
                                             type="password"
@@ -279,14 +279,14 @@ export default function CredentialsIndex({
                                     onClick={() => setModalOpen(false)}
                                     className="px-4 py-2 rounded-xl border border-terrazzo-300 text-sm text-terrazzo-700 hover:bg-terrazzo-100"
                                 >
-                                    Cancel
+                                    Cancelar
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={processing}
                                     className="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 disabled:opacity-50 text-sm font-medium text-white shadow-sm"
                                 >
-                                    {processing ? 'Encrypting...' : 'Save Credential'}
+                                    {processing ? 'Cifrando...' : 'Guardar Credencial'}
                                 </button>
                             </div>
                         </form>

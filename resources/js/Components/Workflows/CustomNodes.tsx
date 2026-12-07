@@ -23,15 +23,15 @@ export function WebhookTriggerNode({
                 </div>
                 <div className="min-w-0">
                     <div className="text-xs font-semibold text-terrazzo-900 truncate">
-                        {data.label || 'Webhook Trigger'}
+                        {data.label || 'Disparador Webhook'}
                     </div>
                     <div className="text-[10px] text-cobalt-700 font-mono">
-                        {id} · trigger
+                        {id} · disparador
                     </div>
                 </div>
             </div>
             <div className="px-3.5 py-2.5 text-[11px] text-terrazzo-600">
-                Receives JSON payload via POST webhook
+                Recibe carga útil JSON vía POST webhook
             </div>
 
             <Handle
@@ -52,7 +52,7 @@ export function CreateContactNode({
     const emailPreview =
         typeof config.email === 'string' && config.email
             ? config.email
-            : 'No email mapped';
+            : 'Sin correo mapeado';
 
     return (
         <div
@@ -74,7 +74,7 @@ export function CreateContactNode({
                 </div>
                 <div className="min-w-0">
                     <div className="text-xs font-semibold text-terrazzo-900 truncate">
-                        {data.label || 'Create Contact'}
+                        {data.label || 'Crear Contacto'}
                     </div>
                     <div className="text-[10px] text-terracotta-700 font-mono">
                         {id} · create_contact
@@ -82,7 +82,7 @@ export function CreateContactNode({
                 </div>
             </div>
             <div className="px-3.5 py-2.5 text-[11px] text-terrazzo-600 truncate">
-                Email: <span className="text-terrazzo-900 font-mono">{emailPreview}</span>
+                Correo: <span className="text-terrazzo-900 font-mono">{emailPreview}</span>
             </div>
 
             <Handle
@@ -103,7 +103,7 @@ export function CreateDealNode({
     const titlePreview =
         typeof config.title === 'string' && config.title
             ? config.title
-            : 'New Deal';
+            : 'Nuevo Deal (Trato)';
     const stagePreview = String(config.stage ?? 'lead');
 
     return (
@@ -126,7 +126,7 @@ export function CreateDealNode({
                 </div>
                 <div className="min-w-0">
                     <div className="text-xs font-semibold text-terrazzo-900 truncate">
-                        {data.label || 'Create Deal'}
+                        {data.label || 'Crear Deal (Oportunidad)'}
                     </div>
                     <div className="text-[10px] text-ochre-700 font-mono">
                         {id} · create_deal
@@ -179,7 +179,7 @@ export function ConditionNode({
                 </div>
                 <div className="min-w-0">
                     <div className="text-xs font-semibold text-terrazzo-900 truncate">
-                        {data.label || 'Condition'}
+                        {data.label || 'Condición'}
                     </div>
                     <div className="text-[10px] text-ochre-700 font-mono">
                         {id} · condition
@@ -192,8 +192,8 @@ export function ConditionNode({
                     {left} <span className="text-terracotta-600 font-semibold">{operator}</span> {right}
                 </div>
                 <div className="flex items-center justify-end gap-4 text-[10px] pr-1">
-                    <span className="text-sage-700 font-semibold">true</span>
-                    <span className="text-rose-600 font-semibold">false</span>
+                    <span className="text-sage-700 font-semibold">true (sí)</span>
+                    <span className="text-rose-600 font-semibold">false (no)</span>
                 </div>
             </div>
 
@@ -244,7 +244,7 @@ export function HttpRequestNode({
                 </div>
                 <div className="min-w-0">
                     <div className="text-xs font-semibold text-terrazzo-900 truncate">
-                        {data.label || 'HTTP Request'}
+                        {data.label || 'Petición HTTP'}
                     </div>
                     <div className="text-[10px] text-sage-700 font-mono">
                         {id} · http_request

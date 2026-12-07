@@ -155,4 +155,17 @@ class AuthAndWorkspaceTest extends TestCase
                 ->has('contactsForModal', 1)
             );
     }
+
+    public function test_logout_unlinks_session_and_redirects_to_login(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->post('/logout')
+            ->assertRedirect('/login');
+
+        $this->assertGuest();
+
+        $this->get('/dashboard')->assertRedirect('/login');
+    }
 }

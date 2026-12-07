@@ -51,15 +51,15 @@ const NODE_PALETTE: Array<{
 }> = [
     {
         type: 'webhook_trigger',
-        label: 'Webhook Trigger',
-        description: 'Starts flow on incoming POST',
+        label: 'Webhook Trigger (Disparador)',
+        description: 'Inicia el flujo al recibir un POST',
         icon: Webhook,
         defaultConfig: {},
     },
     {
         type: 'create_contact',
-        label: 'Create Contact',
-        description: 'Upsert CRM contact record',
+        label: 'Crear Contacto',
+        description: 'Crea o actualiza un contacto CRM',
         icon: UserPlus,
         defaultConfig: {
             email: '{{trigger.email}}',
@@ -72,8 +72,8 @@ const NODE_PALETTE: Array<{
     },
     {
         type: 'create_deal',
-        label: 'Create Deal',
-        description: 'Create Kanban deal in pipeline',
+        label: 'Crear Deal (Oportunidad)',
+        description: 'Crea una tarjeta en el Kanban',
         icon: Briefcase,
         defaultConfig: {
             title: '{{trigger.company}} Deal',
@@ -85,8 +85,8 @@ const NODE_PALETTE: Array<{
     },
     {
         type: 'condition',
-        label: 'Condition',
-        description: 'Branch on true / false rule',
+        label: 'Condición',
+        description: 'Bifurca según regla true (sí) / false (no)',
         icon: GitFork,
         defaultConfig: {
             left: '{{trigger.amount}}',
@@ -96,8 +96,8 @@ const NODE_PALETTE: Array<{
     },
     {
         type: 'http_request',
-        label: 'HTTP Request',
-        description: 'Call Slack, Discord, or API',
+        label: 'HTTP Request (Petición HTTP)',
+        description: 'Llama a Slack, Discord o cualquier API',
         icon: Globe,
         defaultConfig: {
             method: 'POST',
@@ -286,7 +286,7 @@ export default function WorkflowEditor({
 
     return (
         <AppLayout
-            title="Workflow Studio"
+            title="Estudio de Flujos (Workflow Studio)"
             fullBleed
             actions={
                 <div className="flex items-center gap-2">
@@ -295,7 +295,7 @@ export default function WorkflowEditor({
                         className="inline-flex items-center gap-1.5 rounded-xl border border-terrazzo-300 bg-white hover:bg-terrazzo-100 px-3 py-1.5 text-xs text-terrazzo-800"
                     >
                         <ArrowLeft className="h-3.5 w-3.5" />
-                        All Flows
+                        Todos los Flujos
                     </Link>
 
                     <button
@@ -304,7 +304,7 @@ export default function WorkflowEditor({
                         className="inline-flex items-center gap-1.5 rounded-xl border border-terrazzo-300 bg-white hover:bg-terrazzo-100 px-3 py-1.5 text-xs text-terrazzo-800"
                     >
                         <Activity className="h-3.5 w-3.5 text-terracotta-500" />
-                        Test & Logs ({executions.length})
+                        Pruebas y Logs ({executions.length})
                     </button>
 
                     <button
@@ -314,12 +314,12 @@ export default function WorkflowEditor({
                         className="inline-flex items-center gap-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 disabled:opacity-50 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm"
                     >
                         <Save className="h-3.5 w-3.5" />
-                        {saving ? 'Saving...' : 'Save Flow'}
+                        {saving ? 'Guardando...' : 'Guardar Flujo'}
                     </button>
                 </div>
             }
         >
-            <Head title={`${name} — Workflow Studio`} />
+            <Head title={`${name} — Estudio de Flujos`} />
 
             <div className="px-6 py-3 border-b border-terrazzo-200 bg-terrazzo-100/70 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3 flex-1 min-w-[240px]">
@@ -339,7 +339,7 @@ export default function WorkflowEditor({
                         }`}
                     >
                         <Power className="h-3.5 w-3.5" />
-                        {isActive ? 'Active' : 'Paused'}
+                        {isActive ? 'Activo' : 'Pausado'}
                     </button>
                 </div>
 
@@ -357,7 +357,7 @@ export default function WorkflowEditor({
                             )
                         }
                         className="p-1.5 rounded-lg border border-terrazzo-300 bg-white hover:bg-terrazzo-100 text-terrazzo-700"
-                        title="Regenerate webhook token"
+                        title="Regenerar token del webhook"
                     >
                         <RefreshCw className="h-3.5 w-3.5" />
                     </button>
@@ -367,7 +367,7 @@ export default function WorkflowEditor({
             <div className="flex-1 flex min-h-[600px] overflow-hidden">
                 <aside className="w-60 shrink-0 border-r border-terrazzo-200 bg-white/85 p-4 space-y-3 overflow-y-auto">
                     <div className="text-xs font-semibold uppercase tracking-wider text-terrazzo-600">
-                        Add Nodes
+                        Agregar Nodos
                     </div>
                     <div className="space-y-2">
                         {NODE_PALETTE.map((item) => {

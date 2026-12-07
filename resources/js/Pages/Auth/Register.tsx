@@ -36,7 +36,7 @@ export default function Register() {
 
     return (
         <div className="min-h-screen text-terrazzo-900 flex items-center justify-center p-4">
-            <Head title="Create Account — FlowCRM" />
+            <Head title="Crear Cuenta — FlowCRM" />
 
             <div className="w-full max-w-md clay-card p-8 space-y-6">
                 <div className="flex items-center gap-3.5">
@@ -45,10 +45,10 @@ export default function Register() {
                     </div>
                     <div>
                         <h1 className="text-lg font-bold text-terrazzo-900">
-                            Create your FlowCRM account
+                            Crea tu cuenta en FlowCRM
                         </h1>
                         <p className="text-xs text-terrazzo-600">
-                            Provision your private workspace in seconds
+                            Aprovisiona tu workspace (espacio de trabajo) privado en segundos
                         </p>
                     </div>
                 </div>
@@ -56,7 +56,7 @@ export default function Register() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
                         <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                            Full Name *
+                            Nombre completo *
                         </label>
                         <input
                             type="text"
@@ -72,7 +72,7 @@ export default function Register() {
 
                     <div>
                         <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                            Email *
+                            Correo electrónico *
                         </label>
                         <input
                             type="email"
@@ -88,13 +88,13 @@ export default function Register() {
 
                     <div>
                         <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                            Workspace Name
+                            Nombre del Workspace (Espacio)
                         </label>
                         <input
                             type="text"
                             value={workspaceName}
                             onChange={(e) => setWorkspaceName(e.target.value)}
-                            placeholder="Acme Revenue Ops"
+                            placeholder="Operaciones de Ventas"
                             className="w-full rounded-xl border border-terrazzo-300 bg-terrazzo-50 px-3.5 py-2 text-sm text-terrazzo-900 placeholder-terrazzo-400 focus:border-terracotta-500 focus:outline-none"
                         />
                     </div>
@@ -102,7 +102,7 @@ export default function Register() {
                     <div className="grid grid-cols-2 gap-3">
                         <div>
                             <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                Password *
+                                Contraseña *
                             </label>
                             <input
                                 type="password"
@@ -119,7 +119,7 @@ export default function Register() {
                         </div>
                         <div>
                             <label className="block text-xs font-medium text-terrazzo-700 mb-1.5">
-                                Confirm *
+                                Confirmar *
                             </label>
                             <input
                                 type="password"
@@ -137,17 +137,17 @@ export default function Register() {
                         className="clay-btn-primary w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
                     >
                         <UserPlus className="h-4 w-4" />
-                        {processing ? 'Creating workspace...' : 'Create Account'}
+                        {processing ? 'Creando espacio...' : 'Crear Cuenta'}
                     </button>
                 </form>
 
                 <div className="text-center text-xs text-terrazzo-600">
-                    Already have an account?{' '}
+                    ¿Ya tienes una cuenta?{' '}
                     <Link
                         href="/login"
                         className="text-terracotta-600 hover:text-terracotta-700 font-medium"
                     >
-                        Sign in
+                        Iniciar sesión
                     </Link>
                 </div>
 
