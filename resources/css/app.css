@@ -226,3 +226,275 @@
     color: #6d6050 !important;
     border-radius: 0.5rem !important;
 }
+
+/* Terrazzo Dark Clay Theme */
+html.dark {
+    color-scheme: dark;
+}
+
+html.dark body {
+    background-color: #171411;
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(224, 117, 82, 0.14) 0, rgba(224, 117, 82, 0.14) 2px, transparent 2.5px),
+        radial-gradient(circle at 78% 12%, rgba(110, 160, 125, 0.14) 0, rgba(110, 160, 125, 0.14) 2.5px, transparent 3px),
+        radial-gradient(circle at 38% 68%, rgba(219, 169, 69, 0.13) 0, rgba(219, 169, 69, 0.13) 2px, transparent 2.5px),
+        radial-gradient(circle at 86% 74%, rgba(83, 123, 176, 0.14) 0, rgba(83, 123, 176, 0.14) 2.5px, transparent 3px);
+    color: #f3ece1;
+}
+
+html.dark ::-webkit-scrollbar-track {
+    background: #1f1b17;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background: #473d33;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #615345;
+}
+
+html.dark .clay-card {
+    background: linear-gradient(145deg, #27211c 0%, #1d1815 100%);
+    border-color: rgba(82, 70, 58, 0.85);
+    box-shadow:
+        10px 14px 28px rgba(0, 0, 0, 0.48),
+        inset -4px -5px 10px rgba(0, 0, 0, 0.35),
+        inset 3px 3px 10px rgba(255, 232, 210, 0.06);
+}
+
+html.dark .clay-card-soft {
+    background: linear-gradient(145deg, #2d2620 0%, #221d18 100%);
+    border-color: rgba(88, 75, 62, 0.85);
+    box-shadow:
+        7px 10px 20px rgba(0, 0, 0, 0.42),
+        inset -3px -4px 8px rgba(0, 0, 0, 0.32),
+        inset 2px 2px 8px rgba(255, 232, 210, 0.05);
+}
+
+html.dark .clay-hover:hover {
+    border-color: rgba(224, 117, 82, 0.68);
+    background: linear-gradient(145deg, #332721 0%, #261d18 100%);
+    box-shadow:
+        14px 20px 34px rgba(0, 0, 0, 0.56),
+        inset -4px -5px 10px rgba(200, 90, 50, 0.18),
+        inset 3px 3px 10px rgba(255, 224, 200, 0.08);
+}
+
+html.dark .clay-card-soft.clay-hover:hover {
+    border-color: rgba(224, 117, 82, 0.62);
+    background: linear-gradient(145deg, #382a23 0%, #2a201b 100%);
+    box-shadow:
+        10px 15px 26px rgba(0, 0, 0, 0.48),
+        inset -3px -4px 8px rgba(200, 90, 50, 0.16),
+        inset 2px 2px 8px rgba(255, 224, 200, 0.07);
+}
+
+html.dark .clay-pill {
+    box-shadow:
+        4px 6px 14px rgba(0, 0, 0, 0.36),
+        inset -2px -2px 5px rgba(0, 0, 0, 0.3),
+        inset 2px 2px 5px rgba(255, 232, 210, 0.06);
+}
+
+html.dark .clay-btn-secondary {
+    background: linear-gradient(145deg, #312a24 0%, #241f1a 100%);
+    border-color: #4d4136;
+    color: #f3ece1;
+    box-shadow:
+        5px 8px 16px rgba(0, 0, 0, 0.42),
+        inset -2px -3px 6px rgba(0, 0, 0, 0.34),
+        inset 2px 2px 6px rgba(255, 232, 210, 0.06);
+}
+
+html.dark .clay-icon {
+    box-shadow:
+        4px 6px 12px rgba(0, 0, 0, 0.4),
+        inset -2px -2px 5px rgba(0, 0, 0, 0.35),
+        inset 2px 2px 5px rgba(255, 232, 210, 0.08);
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/90,
+html.dark .bg-white\/85,
+html.dark .bg-white\/80,
+html.dark .bg-white\/75,
+html.dark .bg-white\/60 {
+    background-color: rgba(34, 29, 25, 0.9) !important;
+}
+
+html.dark .bg-terrazzo-50,
+html.dark .bg-terrazzo-50\/85,
+html.dark .bg-terrazzo-50\/70,
+html.dark .bg-terrazzo-100,
+html.dark .bg-terrazzo-100\/70,
+html.dark .bg-terrazzo-100\/75,
+html.dark .bg-\[\#faf3ea\],
+html.dark .bg-\[\#f4ece2\],
+html.dark .bg-\[\#efe8de\],
+html.dark .bg-\[\#efe7dc\],
+html.dark .bg-\[\#faf4ec\],
+html.dark .bg-\[\#f3ece2\],
+html.dark .bg-\[\#f4eee6\] {
+    background-color: rgba(45, 38, 32, 0.88) !important;
+}
+
+html.dark .bg-sage-50,
+html.dark .bg-sage-100,
+html.dark .bg-\[\#eaf4ef\],
+html.dark .bg-\[\#eaf4ee\],
+html.dark .bg-\[\#e4f2eb\],
+html.dark .bg-\[\#e2f1e9\],
+html.dark .bg-\[\#e2f2e9\],
+html.dark .bg-\[\#e5f3eb\],
+html.dark .bg-\[\#e6f0ec\],
+html.dark .bg-\[\#e9f2ed\] {
+    background-color: rgba(39, 64, 50, 0.72) !important;
+}
+
+html.dark .bg-terracotta-50,
+html.dark .bg-terracotta-100,
+html.dark .bg-\[\#faeae2\],
+html.dark .bg-\[\#fbece5\],
+html.dark .bg-\[\#fdf1eb\],
+html.dark .bg-\[\#f4e5db\] {
+    background-color: rgba(74, 42, 31, 0.75) !important;
+}
+
+html.dark .bg-ochre-50,
+html.dark .bg-ochre-100,
+html.dark .bg-\[\#f6ecd9\],
+html.dark .bg-\[\#fbf1df\] {
+    background-color: rgba(71, 55, 29, 0.75) !important;
+}
+
+html.dark .bg-cobalt-50,
+html.dark .bg-cobalt-100,
+html.dark .bg-\[\#e7eff2\] {
+    background-color: rgba(34, 52, 74, 0.75) !important;
+}
+
+html.dark .bg-rose-50,
+html.dark .bg-\[\#fbe9e7\],
+html.dark .bg-\[\#f4e7e5\] {
+    background-color: rgba(76, 36, 36, 0.75) !important;
+}
+
+html.dark .border-terrazzo-200,
+html.dark .border-terrazzo-200\/80,
+html.dark .border-terrazzo-300,
+html.dark .border-\[\#dfd2c2\],
+html.dark .border-\[\#e5d5c3\],
+html.dark .border-\[\#e3d6c6\],
+html.dark .border-\[\#dfd5c9\],
+html.dark .border-\[\#e4d7c7\] {
+    border-color: #4b3f34 !important;
+}
+
+html.dark .border-sage-200,
+html.dark .border-\[\#c7ddd2\],
+html.dark .border-\[\#d6e4dc\],
+html.dark .border-\[\#b9dcc9\],
+html.dark .border-\[\#bddbc9\],
+html.dark .border-\[\#c3dccf\] {
+    border-color: #3f6b53 !important;
+}
+
+html.dark .border-terracotta-200,
+html.dark .border-\[\#e7cbbd\],
+html.dark .border-\[\#f0cbbd\] {
+    border-color: #824b36 !important;
+}
+
+html.dark .text-terrazzo-900,
+html.dark .text-\[\#2b2623\],
+html.dark .text-\[\#3a342e\] {
+    color: #f5efe6 !important;
+}
+
+html.dark .text-terrazzo-800,
+html.dark .text-\[\#5b5147\] {
+    color: #e2d7c8 !important;
+}
+
+html.dark .text-terrazzo-700,
+html.dark .text-terrazzo-600,
+html.dark .text-terrazzo-500,
+html.dark .text-\[\#6b6258\],
+html.dark .text-\[\#756b61\],
+html.dark .text-\[\#6f665d\],
+html.dark .text-\[\#786e64\],
+html.dark .text-\[\#7a7066\],
+html.dark .text-\[\#7c7267\],
+html.dark .text-\[\#8a7d6f\],
+html.dark .text-\[\#82786e\],
+html.dark .text-\[\#6f6459\] {
+    color: #bfb1a0 !important;
+}
+
+html.dark .text-terracotta-700,
+html.dark .text-terracotta-600,
+html.dark .text-\[\#964f33\],
+html.dark .text-\[\#c86642\],
+html.dark .text-\[\#c0633e\],
+html.dark .text-\[\#a54c2a\],
+html.dark .text-\[\#a34d2c\] {
+    color: #ef9c79 !important;
+}
+
+html.dark .text-sage-700,
+html.dark .text-\[\#33604b\],
+html.dark .text-\[\#3d6b54\],
+html.dark .text-\[\#2d5a44\],
+html.dark .text-\[\#35634d\],
+html.dark .text-\[\#2f5d46\],
+html.dark .text-\[\#5e7c6c\] {
+    color: #8cd0aa !important;
+}
+
+html.dark .text-ochre-700,
+html.dark .text-\[\#a06a29\],
+html.dark .text-\[\#94611f\] {
+    color: #ebc272 !important;
+}
+
+html.dark .text-cobalt-700,
+html.dark .text-cobalt-600,
+html.dark .text-\[\#3d6878\] {
+    color: #93b8e6 !important;
+}
+
+html.dark .text-rose-700,
+html.dark .text-\[\#9e3f2a\],
+html.dark .text-\[\#7a453e\],
+html.dark .text-\[\#8a5d56\] {
+    color: #f09e94 !important;
+}
+
+html.dark input:not([type="checkbox"]),
+html.dark select,
+html.dark textarea {
+    background-color: #29231d !important;
+    color: #f5efe6 !important;
+    border-color: #504337 !important;
+}
+
+html.dark .react-flow__controls {
+    background: linear-gradient(145deg, #2b241f 0%, #1f1a16 100%) !important;
+    border-color: #4b3f34 !important;
+}
+
+html.dark .react-flow__controls-button {
+    border-bottom-color: #4b3f34 !important;
+    fill: #f3ece1 !important;
+    color: #f3ece1 !important;
+}
+
+html.dark .react-flow__controls-button:hover {
+    background: #382f27 !important;
+}
+
+html.dark .react-flow__attribution {
+    background: rgba(29, 25, 21, 0.85) !important;
+    color: #b7a896 !important;
+}

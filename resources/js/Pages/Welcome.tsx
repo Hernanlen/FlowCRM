@@ -24,6 +24,7 @@ import {
     Webhook,
 } from 'lucide-react';
 import { SharedPageProps } from '@/types';
+import ThemeToggleButton from '@/Components/UI/ThemeToggleButton';
 
 interface WelcomeProps {
     isAuthenticated: boolean;
@@ -88,6 +89,7 @@ export default function Welcome({ isAuthenticated }: WelcomeProps) {
                         >
                             Nodos y Webhooks
                         </a>
+                        <ThemeToggleButton />
                         {isAuthenticated ? (
                             <>
                                 <button

@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import { GitBranch, UserPlus } from 'lucide-react';
+import ThemeToggleButton from '@/Components/UI/ThemeToggleButton';
 
 export default function Register() {
     const [name, setName] = useState('');
@@ -35,8 +36,11 @@ export default function Register() {
     };
 
     return (
-        <div className="min-h-screen text-terrazzo-900 flex items-center justify-center p-4">
+        <div className="min-h-screen text-terrazzo-900 flex items-center justify-center p-4 relative">
             <Head title="Crear Cuenta — FlowCRM" />
+            <div className="fixed top-4 right-4 z-20">
+                <ThemeToggleButton />
+            </div>
 
             <div className="w-full max-w-md clay-card p-8 space-y-6">
                 <div className="flex items-center gap-3.5">

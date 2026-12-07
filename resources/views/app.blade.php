@@ -6,6 +6,16 @@
 
         <title inertia>{{ config('app.name', 'FlowCRM') }}</title>
 
+        <script>
+            (function () {
+                try {
+                    if (localStorage.getItem('flowcrm-theme') === 'dark') {
+                        document.documentElement.classList.add('dark');
+                    }
+                } catch (e) {}
+            })();
+        </script>
+
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx'])
         @inertiaHead

@@ -17,6 +17,7 @@ import {
     X,
 } from 'lucide-react';
 import { SharedPageProps } from '@/types';
+import ThemeToggleButton from '@/Components/UI/ThemeToggleButton';
 
 interface AppLayoutProps extends PropsWithChildren {
     title?: string;
@@ -92,6 +93,7 @@ export default function AppLayout({
                             <Sparkles className="h-3.5 w-3.5 text-sage-600" />
                             Engine Ready (Motor listo)
                         </div>
+                        <ThemeToggleButton />
                         {auth.user && (
                             <button
                                 type="button"
